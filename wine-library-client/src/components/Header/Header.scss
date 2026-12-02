@@ -1,0 +1,171 @@
+@use '../../styles/variables' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($bg-primary, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-subtle;
+  padding: 16px 0;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: $accent-gold;
+    flex-shrink: 0;
+  }
+
+  &__brand {
+    display: block;
+    font-family: $font-heading;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  &__tagline {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: $text-secondary;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    color: $text-secondary;
+
+    a {
+      transition: color 0.2s ease;
+
+      &:hover,
+      &.active {
+        color: $accent-gold;
+      }
+    }
+
+    @media (max-width: 960px) {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: $radius-sm;
+    background: rgba($accent-gold, 0.12);
+    border: 1px solid rgba($accent-gold, 0.35);
+    color: $accent-gold;
+    font-size: 14px;
+    font-weight: 500;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba($accent-gold, 0.2);
+    }
+  }
+
+  &__badge {
+    background: $accent-garnet;
+    color: $text-primary;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid $border-subtle;
+  overflow: hidden;
+  transition: width 0.32s cubic-bezier(0.25, 0.8, 0.25, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover,
+  &--open {
+    width: 240px;
+    border-color: rgba($accent-gold, 0.45);
+    background: $bg-card;
+
+    @media (max-width: 520px) {
+      width: 170px;
+    }
+  }
+
+  &__btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-secondary;
+    transition: color 0.2s ease;
+
+    .header-search:hover &,
+    .header-search--open & {
+      color: $accent-gold;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: 13px;
+    padding-right: 10px;
+    opacity: 0;
+    transition: opacity 0.2s ease 0.08s;
+
+    &::placeholder {
+      color: $text-secondary;
+    }
+
+    .header-search:hover &,
+    .header-search--open & {
+      opacity: 1;
+    }
+  }
+
+  &__clear {
+    padding-right: 12px;
+    color: $text-secondary;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+}

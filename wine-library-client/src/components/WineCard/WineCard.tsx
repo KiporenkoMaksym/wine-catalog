@@ -1,0 +1,60 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ShoppingBag, Star } from 'lucide-react';
+import { Wine } from '../../types/wine';
+import './WineCard.scss';
+
+interface WineCardProps {
+  wine: Wine;
+  onAddToCart: (wine: Wine) => void;
+}
+
+const WINE_TYPE_LABELS: Record<Wine['type'], string> = {
+  red: 'Червоне',
+  white: 'Біле',
+  rose: 'Рожеве',
+  sparkling: 'Ігристе',
+};
+
+export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
+  return (
+    <article className="wine-card">
+      <Link to={`/catalog/${wine.id}`} className="wine-card__image-wrap">
+        <img src={wine.imageUrl} alt={wine.name} className="wine-card__image" />
+        <span className="wine-card__rating">
+          <Star size={14} fill="currentColor" /> {wine.rating.toFixed(1)}
+        </span>
+      </Link>
+
+      <div className="wine-card__body">
+        <span className="wine-card__meta">
+          {wine.country} • {WINE_TYPE_LABELS[wine.type]} • {wine.year}
+        </span>
+
+        <Link to={`/catalog/${wine.id}`}>
+          <h3 className="wine-card__title">{wine.name}</h3>
+        </Link>
+
+        <div className="wine-card__tags">
+          {wine.flavorProfile.slice(0, 3).map((tag) => (
+            <span key={tag} className="wine-card__tag">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="wine-card__footer">
+          <span className="wine-card__price">{wine.price} ₴</span>
+          <button
+            type="button"
+            className="btn-garnet"
+            onClick={() => onAddToCart(wine)}
+          >
+            <ShoppingBag size={16} />
+            У кошик
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};

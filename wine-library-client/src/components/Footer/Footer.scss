@@ -1,0 +1,118 @@
+@use '../../styles/variables' as *;
+
+.site-footer {
+  background: #0d0b0c;
+  border-top: 1px solid $border-subtle;
+  padding: 64px 0 32px;
+  margin-top: 80px;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid $border-subtle;
+
+    @media (max-width: 960px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $accent-gold;
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  &__desc {
+    color: $text-secondary;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  &__subscribe {
+    display: flex;
+    gap: 8px;
+
+    input {
+      flex-grow: 1;
+      background: $bg-card;
+      border: 1px solid $border-subtle;
+      color: $text-primary;
+      padding: 10px 14px;
+      border-radius: $radius-sm;
+      font-size: 13px;
+      outline: none;
+
+      &:focus {
+        border-color: $accent-gold;
+      }
+    }
+  }
+
+  &__success {
+    display: block;
+    margin-top: 8px;
+    color: $accent-gold;
+    font-size: 12px;
+  }
+
+  &__col {
+    h4 {
+      font-size: 17px;
+      margin-bottom: 16px;
+      color: $text-primary;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: $text-secondary;
+
+      a:hover {
+        color: $accent-gold;
+      }
+    }
+  }
+
+  &__contacts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    svg {
+      color: $accent-gold;
+      flex-shrink: 0;
+    }
+  }
+
+  &__bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  &__age {
+    border: 1px solid $border-subtle;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+}
