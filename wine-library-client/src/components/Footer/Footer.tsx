@@ -69,8 +69,8 @@ export const Footer: React.FC = () => {
           <div className="site-footer__col">
             <h4>Контакти винотеки</h4>
             <ul className="site-footer__contacts">
-              <li><MapPin size={16} /> м. Київ, вул. Велика Васильківська, 48</li>
-              <li><Phone size={16} /> +38 (044) 234-56-78</li>
+              <li><MapPin size={16} /> м. Чортків, вул. Січинського</li>
+              <li><Phone size={16} /> +38 (098) 234-56-78</li>
               <li><Mail size={16} /> sommelier@winelibrary.ua</li>
               <li><Clock size={16} /> Щодня: 10:00 – 22:00</li>
             </ul>
