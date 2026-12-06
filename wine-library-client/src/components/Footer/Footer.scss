@@ -3,91 +3,108 @@
 .site-footer {
   background: #0d0b0c;
   border-top: 1px solid $border-subtle;
-  padding: 64px 0 32px;
-  margin-top: 80px;
+  padding: 56px 0 28px;
+  margin-top: auto;
 
   &__grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    grid-template-columns: 1.5fr 1fr 1.3fr;
     gap: 40px;
-    padding-bottom: 48px;
+    padding-bottom: 40px;
     border-bottom: 1px solid $border-subtle;
 
-    @media (max-width: 960px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 860px) {
       grid-template-columns: 1fr;
     }
   }
 
   &__logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: $accent-gold;
     font-family: $font-heading;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
+    color: $accent-gold;
     margin-bottom: 14px;
-  }
+    transition: opacity 0.2s ease;
 
-  &__desc {
-    color: $text-secondary;
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-
-  &__subscribe {
-    display: flex;
-    gap: 8px;
-
-    input {
-      flex-grow: 1;
-      background: $bg-card;
-      border: 1px solid $border-subtle;
-      color: $text-primary;
-      padding: 10px 14px;
-      border-radius: $radius-sm;
-      font-size: 13px;
-      outline: none;
-
-      &:focus {
-        border-color: $accent-gold;
-      }
+    &:hover {
+      opacity: 0.85;
     }
   }
 
-  &__success {
-    display: block;
-    margin-top: 8px;
+  &__brand p {
+    color: $text-secondary;
+    font-size: 14px;
+    max-width: 380px;
+    margin-bottom: 20px;
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: $radius-sm;
+    background: rgba($accent-gold, 0.1);
+    border: 1px solid rgba($accent-gold, 0.3);
     color: $accent-gold;
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba($accent-gold, 0.2);
+      transform: translateY(-2px);
+    }
   }
 
   &__col {
     h4 {
-      font-size: 17px;
+      font-size: 16px;
       margin-bottom: 16px;
       color: $text-primary;
     }
 
     ul {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       font-size: 14px;
       color: $text-secondary;
+    }
 
-      a:hover {
-        color: $accent-gold;
-      }
+    a:hover {
+      color: $accent-gold;
     }
   }
 
-  &__contacts li {
+  &__contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: $text-secondary;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    svg {
+      color: $accent-gold;
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      color: $accent-gold;
+      transform: translateX(3px);
+    }
+  }
+
+  &__schedule {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -99,20 +116,12 @@
   }
 
   &__bottom {
-    padding-top: 24px;
+    padding-top: 22px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    font-size: 13px;
-    color: $text-secondary;
-  }
-
-  &__age {
-    border: 1px solid $border-subtle;
-    padding: 4px 10px;
-    border-radius: 6px;
     font-size: 12px;
+    color: $text-secondary;
   }
 }

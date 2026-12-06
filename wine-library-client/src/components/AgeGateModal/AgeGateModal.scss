@@ -1,0 +1,154 @@
+@use '../../styles/variables' as *;
+
+@keyframes ageGateFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ageGatePop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: ageGateFadeIn 0.3s ease forwards;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 6, 7, 0.88);
+    backdrop-filter: blur(14px);
+  }
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    background: linear-gradient(165deg, #1b1618 0%, #110e0f 100%);
+    border: 1px solid rgba($accent-gold, 0.35);
+    border-radius: $radius-md;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    animation: ageGatePop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: $font-heading;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $accent-gold;
+    margin-bottom: 22px;
+  }
+
+  &__badge {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 1.5px solid $accent-gold;
+    background: rgba($accent-gold, 0.1);
+    color: $accent-gold;
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: $text-primary;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: $text-secondary;
+    margin-bottom: 28px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__btn-confirm {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: $radius-sm;
+    background: $accent-garnet;
+    color: $text-primary;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $accent-garnet-hover;
+      transform: translateY(-1px);
+    }
+  }
+
+  &__btn-deny {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: transparent;
+    color: $text-secondary;
+    font-size: 14px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: rgba($accent-gold, 0.4);
+      color: $text-primary;
+    }
+  }
+
+  &__denied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    svg {
+      color: $accent-garnet-hover;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 14px;
+      color: $text-secondary;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+  }
+}
