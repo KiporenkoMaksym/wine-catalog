@@ -84,6 +84,14 @@
     &:hover {
       background: rgba($accent-gold, 0.2);
     }
+
+    @media (max-width: 540px) {
+      padding: 8px 10px;
+
+      span:not(.site-header__badge) {
+        display: none;
+      }
+    }
   }
 
   &__badge {
@@ -93,6 +101,30 @@
     font-weight: 600;
     padding: 1px 7px;
     border-radius: 999px;
+  }
+
+  &__burger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid $border-subtle;
+    color: $text-primary;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover {
+      border-color: $accent-gold;
+      color: $accent-gold;
+    }
+
+    @media (max-width: 960px) {
+      display: flex;
+    }
   }
 }
 

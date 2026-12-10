@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Star } from 'lucide-react';
 import { Wine } from '../../types/wine';
+import { useToast } from '../../context/ToastContext';
 import './WineCard.scss';
 
 interface WineCardProps {
@@ -17,6 +18,18 @@ const WINE_TYPE_LABELS: Record<Wine['type'], string> = {
 };
 
 export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
+  const { showCartToast } = useToast();
+
+  const handleAddClick = () => {
+    onAddToCart(wine);
+    showCartToast({
+      id: wine.id,
+      name: wine.name,
+      price: wine.price,
+      image: wine.imageUrl,
+    });
+  };
+
   return (
     <article className="wine-card">
       <Link to={`/catalog/${wine.id}`} className="wine-card__image-wrap">
@@ -48,7 +61,7 @@ export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
           <button
             type="button"
             className="btn-garnet"
-            onClick={() => onAddToCart(wine)}
+            onClick={handleAddClick}
           >
             <ShoppingBag size={16} />
             У кошик
