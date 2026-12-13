@@ -5,20 +5,48 @@ import { WineCard } from '../../components/WineCard/WineCard';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAppDispatch } from '../../store/hooks';
 import { addToCart } from '../../store/cartSlice';
-import {
+import type {
   MoodTag,
   OccasionTag,
   PriceTier,
   SortOption,
+  Sweetness,
   Wine,
   WineType,
 } from '../../types/wine';
 import './CatalogPage.scss';
 
+interface FilterGroupProps {
+  name: string;
+  title: string;
+  value?: string;
+  options: [value: string, label: string][];
+  onChange: (key: string, value: string) => void;
+}
+
+const FilterGroup: React.FC<FilterGroupProps> = ({ name, title, value, options, onChange }) => (
+  <fieldset className="catalog-filters__group">
+    <legend>{title}</legend>
+    {options.map(([optionValue, label]) => (
+      <label key={optionValue} className="catalog-filters__option">
+        <input
+          type="radio"
+          name={name}
+          value={optionValue}
+          checked={(value ?? '') === optionValue}
+          onChange={() => onChange(name, optionValue)}
+        />
+        <span>{label}</span>
+      </label>
+    ))}
+  </fieldset>
+);
+
 export const CatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useAppDispatch();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isEn = lang === 'en';
 
   const [wines, setWines] = useState<Wine[]>([]);
   const [total, setTotal] = useState<number>(0);
@@ -28,6 +56,7 @@ export const CatalogPage: React.FC = () => {
   const mood = (searchParams.get('mood') as MoodTag) || undefined;
   const priceTier = (searchParams.get('priceTier') as PriceTier) || undefined;
   const type = (searchParams.get('type') as WineType) || undefined;
+  const sweetness = (searchParams.get('sweetness') as Sweetness) || undefined;
   const sort: SortOption =
     searchParams.get('sort') === 'price_desc' ? 'price_desc' : 'price_asc';
   const search = searchParams.get('search') || '';
@@ -51,7 +80,7 @@ export const CatalogPage: React.FC = () => {
     setLoading(true);
 
     winesApi
-      .getWines({ occasion, mood, priceTier, type, sort, search, limit: 12 })
+      .getWines({ occasion, mood, priceTier, type, sweetness, sort, search, limit: 12 })
       .then((res) => {
         if (active) {
           setWines(res.items);
@@ -65,7 +94,9 @@ export const CatalogPage: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [occasion, mood, priceTier, type, sort, search]);
+  }, [occasion, mood, priceTier, type, sweetness, sort, search]);
+
+  const hasFilters = Boolean(occasion || mood || priceTier || type || sweetness || search);
 
   return (
     <div className="container catalog-page">
@@ -75,102 +106,126 @@ export const CatalogPage: React.FC = () => {
           <p>{t('catalogFound').replace('{count}', String(total))}</p>
         </div>
 
-        <div className="catalog-page__controls">
-          <input
-            type="text"
-            placeholder={t('catalogSearchPlaceholder')}
-            value={search}
-            onChange={(e) => updateParam('search', e.target.value)}
-            className="catalog-input"
-          />
-
-          <select
-            value={sort}
-            onChange={(e) => updateParam('sort', e.target.value)}
-            className="catalog-select"
-          >
-            <option value="price_asc">{t('sortPriceAsc')}</option>
-            <option value="price_desc">{t('sortPriceDesc')}</option>
-          </select>
-        </div>
+        <select
+          value={sort}
+          onChange={(e) => updateParam('sort', e.target.value)}
+          className="catalog-select"
+          aria-label={isEn ? 'Sort' : 'Сортування'}
+        >
+          <option value="price_asc">{t('sortPriceAsc')}</option>
+          <option value="price_desc">{t('sortPriceDesc')}</option>
+        </select>
       </header>
 
-      <div className="catalog-filters">
-        <select
-          value={type || ''}
-          onChange={(e) => updateParam('type', e.target.value)}
-          className="catalog-select"
-        >
-          <option value="">{t('filterTypeAll')}</option>
-          <option value="red">{t('typeRed')}</option>
-          <option value="white">{t('typeWhite')}</option>
-          <option value="rose">{t('typeRose')}</option>
-          <option value="sparkling">{t('typeSparkling')}</option>
-        </select>
+      <div className="catalog-page__body">
+        <aside className="catalog-filters">
+          <FilterGroup
+            name="type"
+            title={isEn ? 'Wine type' : 'Тип вина'}
+            value={type}
+            onChange={updateParam}
+            options={[
+              ['', t('filterTypeAll')],
+              ['red', t('typeRed')],
+              ['white', t('typeWhite')],
+              ['rose', t('typeRose')],
+              ['sparkling', t('typeSparkling')],
+            ]}
+          />
+          <FilterGroup
+            name="sweetness"
+            title={isEn ? 'Sweetness' : 'Солодкість'}
+            value={sweetness}
+            onChange={updateParam}
+            options={[
+              ['', isEn ? 'Any sweetness' : 'Будь-яка солодкість'],
+              ['dry', isEn ? 'Dry' : 'Сухе'],
+              ['semi-dry', isEn ? 'Semi-dry' : 'Напівсухе'],
+              ['semi-sweet', isEn ? 'Semi-sweet' : 'Напівсолодке'],
+              ['sweet', isEn ? 'Sweet' : 'Солодке'],
+            ]}
+          />
+          <FilterGroup
+            name="occasion"
+            title={isEn ? 'Occasion' : 'Нагода'}
+            value={occasion}
+            onChange={updateParam}
+            options={[
+              ['', t('filterOccasionAll')],
+              ['gift', t('occasionGift')],
+              ['dinner', t('occasionDinner')],
+              ['holiday', t('occasionHoliday')],
+              ['self', t('occasionSelf')],
+            ]}
+          />
+          <FilterGroup
+            name="mood"
+            title={isEn ? 'Mood' : 'Настрій'}
+            value={mood}
+            onChange={updateParam}
+            options={[
+              ['', t('filterMoodAll')],
+              ['festive', t('moodFestive')],
+              ['cozy', t('moodCozy')],
+              ['romantic', t('moodRomantic')],
+              ['energetic', t('moodEnergetic')],
+            ]}
+          />
+          <FilterGroup
+            name="priceTier"
+            title={isEn ? 'Budget' : 'Бюджет'}
+            value={priceTier}
+            onChange={updateParam}
+            options={[
+              ['', t('filterBudgetAll')],
+              ['below_average', t('budgetBelowAvg')],
+              ['average', t('budgetAvg')],
+              ['premium', t('budgetPremium')],
+            ]}
+          />
 
-        <select
-          value={occasion || ''}
-          onChange={(e) => updateParam('occasion', e.target.value)}
-          className="catalog-select"
-        >
-          <option value="">{t('filterOccasionAll')}</option>
-          <option value="gift">{t('occasionGift')}</option>
-          <option value="dinner">{t('occasionDinner')}</option>
-          <option value="holiday">{t('occasionHoliday')}</option>
-          <option value="self">{t('occasionSelf')}</option>
-        </select>
+          {hasFilters && (
+            <button type="button" className="btn-secondary" onClick={resetFilters}>
+              {t('resetFilters')}
+            </button>
+          )}
+        </aside>
 
-        <select
-          value={mood || ''}
-          onChange={(e) => updateParam('mood', e.target.value)}
-          className="catalog-select"
-        >
-          <option value="">{t('filterMoodAll')}</option>
-          <option value="festive">{t('moodFestive')}</option>
-          <option value="cozy">{t('moodCozy')}</option>
-          <option value="romantic">{t('moodRomantic')}</option>
-          <option value="energetic">{t('moodEnergetic')}</option>
-        </select>
+        <div className="catalog-page__results">
+          {search && (
+            <button
+              type="button"
+              className="catalog-search-chip"
+              onClick={() => updateParam('search')}
+              aria-label={isEn ? 'Clear search' : 'Скинути пошук'}
+            >
+              {isEn ? 'Search' : 'Пошук'}: {search} ×
+            </button>
+          )}
 
-        <select
-          value={priceTier || ''}
-          onChange={(e) => updateParam('priceTier', e.target.value)}
-          className="catalog-select"
-        >
-          <option value="">{t('filterBudgetAll')}</option>
-          <option value="below_average">{t('budgetBelowAvg')}</option>
-          <option value="average">{t('budgetAvg')}</option>
-          <option value="premium">{t('budgetPremium')}</option>
-        </select>
-
-        {(occasion || mood || priceTier || type || search) && (
-          <button type="button" className="btn-secondary" onClick={resetFilters}>
-            {t('resetFilters')}
-          </button>
-        )}
+          {loading ? (
+            <p>{t('catalogLoading')}</p>
+          ) : wines.length === 0 ? (
+            <div className="catalog-empty">
+              <h3>{t('catalogEmptyTitle')}</h3>
+              <p>{t('catalogEmptySubtitle')}</p>
+              <button type="button" className="btn-gold" onClick={resetFilters}>
+                {t('catalogShowAllBtn')}
+              </button>
+            </div>
+          ) : (
+            <div className="catalog-grid">
+              {wines.map((wine) => (
+                <WineCard
+                  key={wine.id}
+                  wine={wine}
+                  onAddToCart={(item) => dispatch(addToCart(item))}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-
-      {loading ? (
-        <p>{t('catalogLoading')}</p>
-      ) : wines.length === 0 ? (
-        <div className="catalog-empty">
-          <h3>{t('catalogEmptyTitle')}</h3>
-          <p>{t('catalogEmptySubtitle')}</p>
-          <button type="button" className="btn-gold" onClick={resetFilters}>
-            {t('catalogShowAllBtn')}
-          </button>
-        </div>
-      ) : (
-        <div className="catalog-grid">
-          {wines.map((wine) => (
-            <WineCard
-              key={wine.id}
-              wine={wine}
-              onAddToCart={(item) => dispatch(addToCart(item))}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 };
