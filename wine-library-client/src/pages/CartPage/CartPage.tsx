@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
+import { useLanguage } from '../../context/LanguageContext';
 import { clearCart, removeFromCart, updateQuantity } from '../../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import './CartPage.scss';
@@ -9,6 +10,7 @@ import './CartPage.scss';
 export const CartPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const items = useAppSelector((state) => state.cart.items);
+  const { t } = useLanguage();
 
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
@@ -53,12 +55,10 @@ export const CartPage: React.FC = () => {
       <div className="container cart-page">
         <div className="cart-success">
           <CheckCircle2 size={56} color="#d4af37" />
-          <h2>Замовлення #{orderNumber} оформлено!</h2>
-          <p>
-            Дякуємо! Наш менеджер звʼяжеться з вами найближчим часом для підтвердження доставки.
-          </p>
+          <h2>{t('cartOrderSuccessTitle').replace('{id}', orderNumber)}</h2>
+          <p>{t('cartOrderSuccessText')}</p>
           <Link to="/catalog" className="btn-gold">
-            Повернутися до каталогу
+            {t('cartBackToCatalog')}
           </Link>
         </div>
       </div>
@@ -69,14 +69,14 @@ export const CartPage: React.FC = () => {
     return (
       <div className="container cart-page">
         <div className="cart-success">
-          <h2>Ваш кошик порожній</h2>
-          <p>Скористайтеся віртуальним сомельє або оберіть вино у каталозі.</p>
+          <h2>{t('cartEmptyTitle')}</h2>
+          <p>{t('cartEmptySubtitle')}</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
             <Link to="/" className="btn-gold">
-              Віртуальний сомельє
+              {t('navSommelier')}
             </Link>
             <Link to="/catalog" className="btn-secondary">
-              Перейти до каталогу
+              {t('heroCtaSecondary')}
             </Link>
           </div>
         </div>
@@ -86,7 +86,7 @@ export const CartPage: React.FC = () => {
 
   return (
     <div className="container cart-page">
-      <h1>Кошик</h1>
+      <h1>{t('cartHeading')}</h1>
 
       <div className="cart-page__grid">
         <div className="cart-items">
@@ -99,7 +99,7 @@ export const CartPage: React.FC = () => {
                   <h3>{wine.name}</h3>
                 </Link>
                 <span>
-                  {wine.country} • {wine.price} ₴ / шт.
+                  {wine.country} • {wine.price} ₴ / {t('cartPerUnit')}
                 </span>
               </div>
 
@@ -125,7 +125,7 @@ export const CartPage: React.FC = () => {
                 type="button"
                 className="cart-item__remove"
                 onClick={() => dispatch(removeFromCart(wine.id))}
-                aria-label="Видалити"
+                aria-label={t('cartRemoveLabel')}
               >
                 <Trash2 size={18} />
               </button>
@@ -134,21 +134,21 @@ export const CartPage: React.FC = () => {
         </div>
 
         <form className="cart-checkout" onSubmit={handleOrderSubmit}>
-          <h2>Оформлення замовлення</h2>
+          <h2>{t('checkoutHeading')}</h2>
 
           <label>
-            <span>Імʼя та прізвище *</span>
+            <span>{t('checkoutNameLabel')}</span>
             <input
               type="text"
               required
-              placeholder="Олена Коваленко"
+              placeholder={t('checkoutNamePlaceholder')}
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
             />
           </label>
 
           <label>
-            <span>Телефон *</span>
+            <span>{t('checkoutPhoneLabel')}</span>
             <input
               type="tel"
               required
@@ -159,33 +159,33 @@ export const CartPage: React.FC = () => {
           </label>
 
           <label>
-            <span>Місто та відділення Нової Пошти *</span>
+            <span>{t('checkoutAddressLabel')}</span>
             <input
               type="text"
               required
-              placeholder="Київ, відділення №12"
+              placeholder={t('checkoutAddressPlaceholder')}
               value={deliveryAddress}
               onChange={(e) => setDeliveryAddress(e.target.value)}
             />
           </label>
 
           <label>
-            <span>Коментар до замовлення</span>
+            <span>{t('checkoutCommentLabel')}</span>
             <textarea
               rows={2}
-              placeholder="Наприклад: подарункове пакування"
+              placeholder={t('checkoutCommentPlaceholder')}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
           </label>
 
           <div className="cart-checkout__summary">
-            <span>До сплати:</span>
+            <span>{t('checkoutTotalLabel')}</span>
             <strong>{totalAmount} ₴</strong>
           </div>
 
           <button type="submit" className="btn-gold" disabled={submitting} style={{ width: '100%' }}>
-            {submitting ? 'Оформлюємо...' : 'Підтвердити замовлення'}
+            {submitting ? t('checkoutSubmitting') : t('checkoutSubmitBtn')}
           </button>
         </form>
       </div>

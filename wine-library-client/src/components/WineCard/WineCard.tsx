@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Star } from 'lucide-react';
 import { Wine } from '../../types/wine';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage, Language } from '../../context/LanguageContext';
 import './WineCard.scss';
 
 interface WineCardProps {
@@ -10,15 +11,24 @@ interface WineCardProps {
   onAddToCart: (wine: Wine) => void;
 }
 
-const WINE_TYPE_LABELS: Record<Wine['type'], string> = {
-  red: 'Червоне',
-  white: 'Біле',
-  rose: 'Рожеве',
-  sparkling: 'Ігристе',
+const WINE_TYPE_LABELS: Record<Language, Record<Wine['type'], string>> = {
+  uk: {
+    red: 'Червоне',
+    white: 'Біле',
+    rose: 'Рожеве',
+    sparkling: 'Ігристе',
+  },
+  en: {
+    red: 'Red',
+    white: 'White',
+    rose: 'Rosé',
+    sparkling: 'Sparkling',
+  },
 };
 
 export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
   const { showCartToast } = useToast();
+  const { lang, t } = useLanguage();
 
   const handleAddClick = () => {
     onAddToCart(wine);
@@ -41,7 +51,7 @@ export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
 
       <div className="wine-card__body">
         <span className="wine-card__meta">
-          {wine.country} • {WINE_TYPE_LABELS[wine.type]} • {wine.year}
+          {wine.country} • {WINE_TYPE_LABELS[lang][wine.type]} • {wine.year}
         </span>
 
         <Link to={`/catalog/${wine.id}`}>
@@ -64,7 +74,7 @@ export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
             onClick={handleAddClick}
           >
             <ShoppingBag size={16} />
-            У кошик
+            {t('addToCart')}
           </button>
         </div>
       </div>

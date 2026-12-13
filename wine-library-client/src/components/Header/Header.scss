@@ -200,4 +200,10 @@
       color: $text-primary;
     }
   }
+  
+  .site-header__lang {
+  @media (max-width: 440px) {
+    display: none;
+  }
+}
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { winesApi } from '../../api/winesApi';
 import { WineCard } from '../../components/WineCard/WineCard';
+import { useLanguage } from '../../context/LanguageContext';
 import { useAppDispatch } from '../../store/hooks';
 import { addToCart } from '../../store/cartSlice';
 import {
@@ -17,6 +18,7 @@ import './CatalogPage.scss';
 export const CatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useAppDispatch();
+  const { t } = useLanguage();
 
   const [wines, setWines] = useState<Wine[]>([]);
   const [total, setTotal] = useState<number>(0);
@@ -68,14 +70,14 @@ export const CatalogPage: React.FC = () => {
     <div className="container catalog-page">
       <header className="catalog-page__header">
         <div>
-          <h1>Каталог вин</h1>
-          <p>Знайдено позицій: {total}</p>
+          <h1>{t('catalogHeading')}</h1>
+          <p>{t('catalogFound').replace('{count}', String(total))}</p>
         </div>
 
         <div className="catalog-page__controls">
           <input
             type="text"
-            placeholder="Пошук за назвою або країною..."
+            placeholder={t('catalogSearchPlaceholder')}
             value={search}
             onChange={(e) => updateParam('search', e.target.value)}
             className="catalog-input"
@@ -86,10 +88,10 @@ export const CatalogPage: React.FC = () => {
             onChange={(e) => updateParam('sort', e.target.value)}
             className="catalog-select"
           >
-            <option value="popular">За популярністю</option>
-            <option value="rating_desc">За рейтингом</option>
-            <option value="price_asc">Від дешевших до дорожчих</option>
-            <option value="price_desc">Від дорожчих до дешевших</option>
+            <option value="popular">{t('sortPopular')}</option>
+            <option value="rating_desc">{t('sortRating')}</option>
+            <option value="price_asc">{t('sortPriceAsc')}</option>
+            <option value="price_desc">{t('sortPriceDesc')}</option>
           </select>
         </div>
       </header>
@@ -100,11 +102,11 @@ export const CatalogPage: React.FC = () => {
           onChange={(e) => updateParam('type', e.target.value)}
           className="catalog-select"
         >
-          <option value="">Усі типи вин</option>
-          <option value="red">Червоне</option>
-          <option value="white">Біле</option>
-          <option value="rose">Рожеве</option>
-          <option value="sparkling">Ігристе</option>
+          <option value="">{t('filterTypeAll')}</option>
+          <option value="red">{t('typeRed')}</option>
+          <option value="white">{t('typeWhite')}</option>
+          <option value="rose">{t('typeRose')}</option>
+          <option value="sparkling">{t('typeSparkling')}</option>
         </select>
 
         <select
@@ -112,11 +114,11 @@ export const CatalogPage: React.FC = () => {
           onChange={(e) => updateParam('occasion', e.target.value)}
           className="catalog-select"
         >
-          <option value="">Будь-яка нагода</option>
-          <option value="gift">Подарунок</option>
-          <option value="dinner">Вечеря</option>
-          <option value="holiday">Свято</option>
-          <option value="self">Для себе</option>
+          <option value="">{t('filterOccasionAll')}</option>
+          <option value="gift">{t('occasionGift')}</option>
+          <option value="dinner">{t('occasionDinner')}</option>
+          <option value="holiday">{t('occasionHoliday')}</option>
+          <option value="self">{t('occasionSelf')}</option>
         </select>
 
         <select
@@ -124,11 +126,11 @@ export const CatalogPage: React.FC = () => {
           onChange={(e) => updateParam('mood', e.target.value)}
           className="catalog-select"
         >
-          <option value="">Будь-який настрій</option>
-          <option value="festive">Святковий</option>
-          <option value="cozy">Затишний</option>
-          <option value="romantic">Романтичний</option>
-          <option value="energetic">Енергійний</option>
+          <option value="">{t('filterMoodAll')}</option>
+          <option value="festive">{t('moodFestive')}</option>
+          <option value="cozy">{t('moodCozy')}</option>
+          <option value="romantic">{t('moodRomantic')}</option>
+          <option value="energetic">{t('moodEnergetic')}</option>
         </select>
 
         <select
@@ -136,27 +138,27 @@ export const CatalogPage: React.FC = () => {
           onChange={(e) => updateParam('priceTier', e.target.value)}
           className="catalog-select"
         >
-          <option value="">Будь-який бюджет</option>
-          <option value="below_average">Нижче середньої</option>
-          <option value="average">Середній</option>
-          <option value="premium">Преміум</option>
+          <option value="">{t('filterBudgetAll')}</option>
+          <option value="below_average">{t('budgetBelowAvg')}</option>
+          <option value="average">{t('budgetAvg')}</option>
+          <option value="premium">{t('budgetPremium')}</option>
         </select>
 
         {(occasion || mood || priceTier || type || search) && (
           <button type="button" className="btn-secondary" onClick={resetFilters}>
-            Скинути фільтри
+            {t('resetFilters')}
           </button>
         )}
       </div>
 
       {loading ? (
-        <p>Завантаження каталогу...</p>
+        <p>{t('catalogLoading')}</p>
       ) : wines.length === 0 ? (
         <div className="catalog-empty">
-          <h3>За вашим запитом вин не знайдено</h3>
-          <p>Спробуйте змінити параметри підбору або скинути фільтри.</p>
+          <h3>{t('catalogEmptyTitle')}</h3>
+          <p>{t('catalogEmptySubtitle')}</p>
           <button type="button" className="btn-gold" onClick={resetFilters}>
-            Показати всі вина
+            {t('catalogShowAllBtn')}
           </button>
         </div>
       ) : (

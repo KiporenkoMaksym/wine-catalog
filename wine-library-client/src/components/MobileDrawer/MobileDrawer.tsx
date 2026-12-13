@@ -10,6 +10,8 @@ import {
   Sparkles,
   ShoppingBag,
 } from 'lucide-react';
+import { useLanguage, TranslationKey } from '../../context/LanguageContext';
+import { LanguageSwitch } from '../LanguageSwitch/LanguageSwitch';
 import './MobileDrawer.scss';
 
 interface MobileDrawerProps {
@@ -18,12 +20,12 @@ interface MobileDrawerProps {
   cartCount: number;
 }
 
-const CATALOG_CATEGORIES = [
-  { label: 'Усі вина', to: '/catalog' },
-  { label: 'Червоні вина', to: '/catalog?type=red' },
-  { label: 'Білі вина', to: '/catalog?type=white' },
-  { label: 'Рожеві вина', to: '/catalog?type=rose' },
-  { label: 'Ігристі та шампанське', to: '/catalog?type=sparkling' },
+const CATALOG_CATEGORIES: { labelKey: TranslationKey; to: string }[] = [
+  { labelKey: 'catalogAll', to: '/catalog' },
+  { labelKey: 'catalogRed', to: '/catalog?type=red' },
+  { labelKey: 'catalogWhite', to: '/catalog?type=white' },
+  { labelKey: 'catalogRose', to: '/catalog?type=rose' },
+  { labelKey: 'catalogSparkling', to: '/catalog?type=sparkling' },
 ];
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({
@@ -33,6 +35,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 }) => {
   const [catalogExpanded, setCatalogExpanded] = useState(true);
   const location = useLocation();
+  const { t, lang } = useLanguage();
 
   useEffect(() => {
     onClose();
@@ -67,34 +70,38 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 
       <aside
         className={`mobile-drawer ${isOpen ? 'is-open' : ''}`}
-        aria-label="Мобільна навігація"
+        aria-label={lang === 'uk' ? 'Мобільна навігація' : 'Mobile navigation'}
       >
         <div className="mobile-drawer__header">
           <Link to="/" className="mobile-drawer__logo" onClick={onClose}>
             <Wine size={22} />
             <div>
-              <strong>ВИННА БІБЛІОТЕКА</strong>
-              <span>ПЕРСОНАЛЬНИЙ СОМЕЛЬЄ</span>
+              <strong>{t('brandName')}</strong>
+              <span>{t('brandTagline')}</span>
             </div>
           </Link>
 
-          <button
-            type="button"
-            className="mobile-drawer__close"
-            onClick={onClose}
-            aria-label="Закрити меню"
-          >
-            <X size={22} />
-          </button>
+          <div className="mobile-drawer__header-actions">
+            <LanguageSwitch />
+
+            <button
+              type="button"
+              className="mobile-drawer__close"
+              onClick={onClose}
+              aria-label={lang === 'uk' ? 'Закрити меню' : 'Close menu'}
+            >
+              <X size={22} />
+            </button>
+          </div>
         </div>
 
         <nav className="mobile-drawer__nav">
           <NavLink to="/" end className="mobile-drawer__link">
-            Головна
+            {t('navHome')}
           </NavLink>
 
           <Link to="/#sommelier" className="mobile-drawer__link mobile-drawer__link--accent">
-            <Sparkles size={16} /> Віртуальний сомельє
+            <Sparkles size={16} /> {t('navSommelier')}
           </Link>
 
           <div className="mobile-drawer__accordion">
@@ -104,7 +111,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={() => setCatalogExpanded((prev) => !prev)}
               aria-expanded={catalogExpanded}
             >
-              <span>Каталог вин</span>
+              <span>{t('navCatalog')}</span>
               <ChevronDown
                 size={18}
                 className={catalogExpanded ? 'is-rotated' : ''}
@@ -115,7 +122,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <div className="mobile-drawer__sublinks">
                 {CATALOG_CATEGORIES.map((cat) => (
                   <Link key={cat.to} to={cat.to} className="mobile-drawer__sublink">
-                    {cat.label}
+                    {t(cat.labelKey)}
                   </Link>
                 ))}
               </div>
@@ -123,18 +130,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           </div>
 
           <Link to="/#about" className="mobile-drawer__link">
-            Про нас
+            {t('navAbout')}
           </Link>
 
           <Link to="/#contacts" className="mobile-drawer__link">
-            Контакти
+            {t('navContacts')}
           </Link>
         </nav>
 
         <div className="mobile-drawer__footer">
           <Link to="/cart" className="mobile-drawer__cart-btn">
             <ShoppingBag size={18} />
-            <span>Кошик замовлення</span>
+            <span>{t('cartOrder')}</span>
             {cartCount > 0 && <span className="mobile-drawer__badge">{cartCount}</span>}
           </Link>
 

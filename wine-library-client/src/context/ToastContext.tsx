@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, X, ShoppingBag } from 'lucide-react';
+import { useLanguage } from './LanguageContext';
 import './Toast.scss';
 
 export interface ToastWineItem {
@@ -33,6 +34,7 @@ export const useToast = () => {
 
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
+  const { t, lang } = useLanguage();
 
   const removeToast = useCallback((uid: number) => {
     setToasts((prev) => prev.filter((item) => item.uid !== uid));
@@ -40,7 +42,6 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const showCartToast = useCallback((wine: ToastWineItem) => {
     const uid = Date.now() + Math.random();
-    // Обмежуємо до 3 сповіщень одночасно, щоб не перекривати екран
     setToasts((prev) => [...prev.slice(-2), { uid, wine }]);
 
     setTimeout(() => {
@@ -66,7 +67,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             )}
 
             <div className="wine-toast__body">
-              <span className="wine-toast__status">Додано до кошика</span>
+              <span className="wine-toast__status">{t('addedToCart')}</span>
               <h4 className="wine-toast__title">{wine.name}</h4>
               <div className="wine-toast__meta">
                 <span>{wine.price} ₴</span>
@@ -75,7 +76,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   className="wine-toast__link"
                   onClick={() => removeToast(uid)}
                 >
-                  <ShoppingBag size={12} /> Оформити
+                  <ShoppingBag size={12} /> {t('checkout')}
                 </Link>
               </div>
             </div>
@@ -84,7 +85,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               type="button"
               className="wine-toast__close"
               onClick={() => removeToast(uid)}
-              aria-label="Закрити сповіщення"
+              aria-label={lang === 'uk' ? 'Закрити сповіщення' : 'Close notification'}
             >
               <X size={16} />
             </button>

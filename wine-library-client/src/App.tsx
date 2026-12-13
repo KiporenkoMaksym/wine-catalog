@@ -8,6 +8,7 @@ import { CartPage } from './pages/CartPage/CartPage';
 import { CatalogPage } from './pages/CatalogPage/CatalogPage';
 import { HomePage } from './pages/HomePage/HomePage';
 import { WineDetailsPage } from './pages/WineDetailsPage/WineDetailsPage';
+import { LanguageProvider } from './context/LanguageContext';
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -28,6 +29,7 @@ const ScrollManager: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
+    <LanguageProvider>
     <ToastProvider>
       <ScrollManager />
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -46,6 +48,7 @@ export const App: React.FC = () => {
         <Footer />
       </div>
     </ToastProvider>
+    </LanguageProvider>
   );
 };
 

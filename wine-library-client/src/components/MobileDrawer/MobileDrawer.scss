@@ -228,4 +228,31 @@
       color: $accent-gold;
     }
   }
+
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: rgba($accent-gold, 0.1);
+    border: 1px solid rgba($accent-gold, 0.35);
+    color: $accent-gold;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover {
+      background: rgba($accent-gold, 0.2);
+      border-color: $accent-gold;
+    }
+  }
 }

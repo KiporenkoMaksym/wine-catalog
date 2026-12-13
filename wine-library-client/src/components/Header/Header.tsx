@@ -1,14 +1,18 @@
 import React, { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, Search, ShoppingBag, Wine, X } from 'lucide-react';
+import { Globe, Menu, Search, ShoppingBag, Wine, X } from 'lucide-react';
 import { useAppSelector } from '../../store/hooks';
+import { useLanguage } from '../../context/LanguageContext';
 import { MobileDrawer } from '../MobileDrawer/MobileDrawer';
+import { LanguageSwitch } from '../LanguageSwitch/LanguageSwitch';
 import './Header.scss';
+
 
 export const Header: React.FC = () => {
   const totalCount = useAppSelector((state) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
   );
+  const { lang, toggleLang, t } = useLanguage();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -54,19 +58,19 @@ export const Header: React.FC = () => {
           <Link to="/" className="site-header__logo">
             <Wine size={26} />
             <div>
-              <span className="site-header__brand">ВИННА БІБЛІОТЕКА</span>
-              <small className="site-header__tagline">ПЕРСОНАЛЬНИЙ СОМЕЛЬЄ</small>
+              <span className="site-header__brand">{t('brandName')}</span>
+              <small className="site-header__tagline">{t('brandTagline')}</small>
             </div>
           </Link>
 
           <nav className="site-header__nav">
             <NavLink to="/" end>
-              Головна
+              {t('navHome')}
             </NavLink>
-            <a href="/#sommelier">Віртуальний сомельє</a>
-            <NavLink to="/catalog">Каталог</NavLink>
-            <a href="/#about">Про нас</a>
-            <a href="/#contacts">Контакти</a>
+            <a href="/#sommelier">{t('navSommelier')}</a>
+            <NavLink to="/catalog">{t('navCatalog')}</NavLink>
+            <a href="/#about">{t('navAbout')}</a>
+            <a href="/#contacts">{t('navContacts')}</a>
           </nav>
 
           <div className="site-header__actions">
@@ -79,7 +83,7 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 className="header-search__btn"
-                aria-label="Пошук"
+                aria-label="Search"
                 onClick={() => {
                   setIsSearchOpen(true);
                   setTimeout(() => inputRef.current?.focus(), 50);
@@ -92,7 +96,7 @@ export const Header: React.FC = () => {
                 ref={inputRef}
                 type="text"
                 className="header-search__input"
-                placeholder="Назва, країна, сорт..."
+                placeholder={t('searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsSearchOpen(true)}
@@ -104,16 +108,18 @@ export const Header: React.FC = () => {
                   type="button"
                   className="header-search__clear"
                   onClick={handleClear}
-                  aria-label="Очистити"
+                  aria-label="Clear"
                 >
                   <X size={14} />
                 </button>
               )}
             </form>
 
+<LanguageSwitch className="site-header__lang" />
+
             <Link to="/cart" className="site-header__cart-btn">
               <ShoppingBag size={18} />
-              <span>Кошик</span>
+              <span>{t('cart')}</span>
               {totalCount > 0 && <span className="site-header__badge">{totalCount}</span>}
             </Link>
 
@@ -121,7 +127,7 @@ export const Header: React.FC = () => {
               type="button"
               className="site-header__burger"
               onClick={() => setIsMobileMenuOpen(true)}
-              aria-label="Відкрити меню"
+              aria-label="Open menu"
             >
               <Menu size={22} />
             </button>

@@ -1,21 +1,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, ExternalLink, Mail, MapPin, Phone, Send, Wine } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import './Footer.scss';
 
 export const Footer: React.FC = () => {
+  const { t, lang } = useLanguage();
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer id="contacts" className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
           <Link to="/" className="site-footer__logo">
             <Wine size={24} />
-            <span>ВИННА БІБЛІОТЕКА</span>
+            <span>{t('brandName')}</span>
           </Link>
-          <p>
-            Персональний гід у світі авторських вин. Допомагаємо обрати ідеальну пляшку для події,
-            вечері або подарунка без зайвої складності.
-          </p>
+          <p>{t('footerDesc')}</p>
 
           <div className="site-footer__socials">
             <a
@@ -23,10 +24,10 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="site-footer__social-btn"
-              aria-label="Написати в Telegram"
+              aria-label={lang === 'uk' ? 'Написати в Telegram' : 'Message on Telegram'}
             >
               <Send size={15} />
-              <span>Telegram сомельє</span>
+              <span>{t('footerTelegram')}</span>
             </a>
             <a
               href="https://instagram.com"
@@ -42,25 +43,25 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="site-footer__col">
-          <h4>Навігація</h4>
+          <h4>{t('footerNavHeading')}</h4>
           <ul>
             <li>
-              <Link to="/">Головна</Link>
+              <Link to="/">{t('navHome')}</Link>
             </li>
             <li>
-              <a href="/#sommelier">Віртуальний сомельє</a>
+              <a href="/#sommelier">{t('navSommelier')}</a>
             </li>
             <li>
-              <Link to="/catalog">Каталог вин</Link>
+              <Link to="/catalog">{t('footerCatalogLink')}</Link>
             </li>
             <li>
-              <Link to="/cart">Кошик замовлення</Link>
+              <Link to="/cart">{t('cartOrder')}</Link>
             </li>
           </ul>
         </div>
 
         <div className="site-footer__col">
-          <h4>Контакти та дегустації</h4>
+          <h4>{t('footerContactsHeading')}</h4>
           <ul className="site-footer__contacts">
             <li>
               <a
@@ -70,7 +71,7 @@ export const Footer: React.FC = () => {
                 className="site-footer__contact-link"
               >
                 <MapPin size={16} />
-                <span>м. Чортків, вул. Січинського</span>
+                <span>{t('footerAddress')}</span>
               </a>
             </li>
             <li>
@@ -87,15 +88,15 @@ export const Footer: React.FC = () => {
             </li>
             <li className="site-footer__schedule">
               <Clock size={16} />
-              <span>Щодня: 11:00 – 22:00</span>
+              <span>{t('footerSchedule')}</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="container site-footer__bottom">
-        <span>© {new Date().getFullYear()} Винна Бібліотека. Усі права захищено.</span>
-        <span>Надмірне споживання алкоголю шкідливе для вашого здоров’я (18+).</span>
+        <span>{t('footerCopyright').replace('{year}', String(currentYear))}</span>
+        <span>{t('footerDisclaimer')}</span>
       </div>
     </footer>
   );
