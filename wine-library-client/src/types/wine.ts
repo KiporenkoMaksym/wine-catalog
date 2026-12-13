@@ -3,7 +3,7 @@ export type Sweetness = 'dry' | 'semi-dry' | 'semi-sweet' | 'sweet';
 export type OccasionTag = 'gift' | 'dinner' | 'holiday' | 'self';
 export type MoodTag = 'festive' | 'cozy' | 'romantic' | 'energetic';
 export type PriceTier = 'below_average' | 'average' | 'premium';
-export type SortOption = 'popular' | 'price_asc' | 'price_desc' | 'rating_desc';
+export type SortOption = 'price_asc' | 'price_desc';
 
 export interface Wine {
   id: string;
@@ -18,7 +18,6 @@ export interface Wine {
   volume: number;
   price: number;
   priceTier: PriceTier;
-  rating: number;
   reviewsCount: number;
   inStock: boolean;
   isBestseller?: boolean;

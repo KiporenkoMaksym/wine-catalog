@@ -54,7 +54,7 @@ export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
     setLoading(true);
 
     winesApi
-      .getWines({ ...answers, limit: 2, sort: 'rating_desc' })
+      .getWines({ ...answers, limit: 2 })
       .then((res) => {
         if (active) setRecommendations(res.items);
       })

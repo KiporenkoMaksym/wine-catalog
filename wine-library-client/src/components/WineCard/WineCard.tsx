@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Star } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { Wine } from '../../types/wine';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage, Language } from '../../context/LanguageContext';
@@ -44,9 +44,6 @@ export const WineCard: React.FC<WineCardProps> = ({ wine, onAddToCart }) => {
     <article className="wine-card">
       <Link to={`/catalog/${wine.id}`} className="wine-card__image-wrap">
         <img src={wine.imageUrl} alt={wine.name} className="wine-card__image" />
-        <span className="wine-card__rating">
-          <Star size={14} fill="currentColor" /> {wine.rating.toFixed(1)}
-        </span>
       </Link>
 
       <div className="wine-card__body">

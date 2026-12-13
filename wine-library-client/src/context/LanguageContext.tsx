@@ -47,8 +47,8 @@ const translations = {
       'Оберіть нагоду, настрій та комфортний бюджет — ми миттєво підберемо найкращі варіанти',
 
     // HomePage - Bestsellers
-    bestsellersHeading: 'Бестселери винотеки',
-    bestsellersSubheading: 'Найпопулярніші позиції за вибором наших гостей',
+    bestsellersHeading: 'Вибір сомельє',
+    bestsellersSubheading: 'Вина, які радимо спробувати',
     bestsellersAllBtn: 'Увесь каталог',
 
     // HomePage - About
@@ -103,8 +103,6 @@ const translations = {
     catalogHeading: 'Каталог вин',
     catalogFound: 'Знайдено позицій: {count}',
     catalogSearchPlaceholder: 'Пошук за назвою або країною...',
-    sortPopular: 'За популярністю',
-    sortRating: 'За рейтингом',
     sortPriceAsc: 'Від дешевших до дорожчих',
     sortPriceDesc: 'Від дорожчих до дешевших',
     filterTypeAll: 'Усі типи вин',
@@ -215,8 +213,8 @@ const translations = {
       'Select the occasion, mood, and comfortable budget — we will instantly match the best options',
 
     // HomePage - Bestsellers
-    bestsellersHeading: 'Wine Library Bestsellers',
-    bestsellersSubheading: 'Most popular bottles chosen by our guests',
+    bestsellersHeading: "Sommelier's Choice",
+    bestsellersSubheading: 'Bottles we recommend trying',
     bestsellersAllBtn: 'Full Catalog',
 
     // HomePage - About
@@ -271,8 +269,6 @@ const translations = {
     catalogHeading: 'Wine Catalog',
     catalogFound: 'Wines found: {count}',
     catalogSearchPlaceholder: 'Search by name or country...',
-    sortPopular: 'By Popularity',
-    sortRating: 'By Rating',
     sortPriceAsc: 'Price: Low to High',
     sortPriceDesc: 'Price: High to Low',
     filterTypeAll: 'All Wine Types',

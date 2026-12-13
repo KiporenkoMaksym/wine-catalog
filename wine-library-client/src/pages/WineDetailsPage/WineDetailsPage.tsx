@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ShoppingBag, Sparkles, Star, Utensils } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Sparkles, Utensils } from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
 import { useLanguage, Language } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
@@ -118,10 +118,6 @@ export const WineDetailsPage: React.FC = () => {
           <div className="wine-details__top-meta">
             <span>
               {wine.country}, {wine.region} • {wine.year}
-            </span>
-            <span className="wine-details__rating">
-              <Star size={16} fill="currentColor" /> {wine.rating.toFixed(1)} (
-              {t('wineDetailsReviews').replace('{count}', String(wine.reviewsCount))})
             </span>
           </div>
 

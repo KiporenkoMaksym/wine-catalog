@@ -28,7 +28,8 @@ export const CatalogPage: React.FC = () => {
   const mood = (searchParams.get('mood') as MoodTag) || undefined;
   const priceTier = (searchParams.get('priceTier') as PriceTier) || undefined;
   const type = (searchParams.get('type') as WineType) || undefined;
-  const sort = (searchParams.get('sort') as SortOption) || 'popular';
+  const sort: SortOption =
+    searchParams.get('sort') === 'price_desc' ? 'price_desc' : 'price_asc';
   const search = searchParams.get('search') || '';
 
   const updateParam = (key: string, value?: string) => {
@@ -88,8 +89,6 @@ export const CatalogPage: React.FC = () => {
             onChange={(e) => updateParam('sort', e.target.value)}
             className="catalog-select"
           >
-            <option value="popular">{t('sortPopular')}</option>
-            <option value="rating_desc">{t('sortRating')}</option>
             <option value="price_asc">{t('sortPriceAsc')}</option>
             <option value="price_desc">{t('sortPriceDesc')}</option>
           </select>

@@ -19,7 +19,7 @@ export const HomePage: React.FC = () => {
   const [bestsellers, setBestsellers] = useState<Wine[]>([]);
 
   useEffect(() => {
-    winesApi.getWines({ sort: 'rating_desc', limit: 4 }).then((res) => {
+    winesApi.getWines({ limit: 4 }).then((res) => {
       setBestsellers(res.items);
     });
   }, []);

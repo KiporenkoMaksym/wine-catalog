@@ -61,8 +61,6 @@ export const winesApi = {
       filtered.sort((a, b) => a.price - b.price);
     } else if (params.sort === 'price_desc') {
       filtered.sort((a, b) => b.price - a.price);
-    } else if (params.sort === 'rating_desc') {
-      filtered.sort((a, b) => b.rating - a.rating);
     }
 
     const page = params.page || 1;
