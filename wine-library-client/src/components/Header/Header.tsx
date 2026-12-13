@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Globe, Menu, Search, ShoppingBag, Wine, X } from 'lucide-react';
+import { Menu, Search, ShoppingBag, Wine, X } from 'lucide-react';
 import { useAppSelector } from '../../store/hooks';
 import { useLanguage } from '../../context/LanguageContext';
 import { MobileDrawer } from '../MobileDrawer/MobileDrawer';
@@ -12,7 +12,7 @@ export const Header: React.FC = () => {
   const totalCount = useAppSelector((state) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
   );
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
 
