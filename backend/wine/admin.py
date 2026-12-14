@@ -1,3 +1,24 @@
 from django.contrib import admin
 
-# Register your models here.
+from wine.forms import WineAdminForm
+from wine.models import (
+    Wine,
+    FlavorProfile,
+    FoodPairing,
+    Occasion,
+    Mood,
+    WineType,
+    PriceTier,
+)
+
+
+class WineAdmin(admin.ModelAdmin):
+    form = WineAdminForm
+
+admin.site.register(Wine, WineAdmin)
+admin.site.register(FlavorProfile)
+admin.site.register(FoodPairing)
+admin.site.register(Occasion)
+admin.site.register(Mood)
+admin.site.register(WineType)
+admin.site.register(PriceTier)

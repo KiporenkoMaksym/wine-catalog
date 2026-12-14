@@ -1,3 +1,133 @@
-from django.db import models
+import os
+import uuid
 
-# Create your models here.
+from django.db import models
+from django.utils.text import slugify
+
+
+class WineType(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        unique=True,
+        blank=True,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+class PriceTier(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        unique=True,
+        blank=True,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+class Occasion(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        unique=True,
+        blank=True,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+class Mood(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        unique=True,
+        blank=True,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+class FlavorProfile(models.Model):
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+
+
+class FoodPairing(models.Model):
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+
+
+def wine_image_file_path(instance, filename):
+    _, extension = os.path.splitext(filename)
+    filename = f"{slugify(instance.name)}-{uuid.uuid4()}{extension}"
+
+    return os.path.join("uploads/wines", filename)
+
+
+class Wine(models.Model):
+
+    class Sweetness(models.TextChoices):
+        SWEET = "sweet", "Sweet"
+        SEMI_SWEET = "semi_sweet", "Semi Sweet"
+        DRY = "dry", "Dry"
+        SEMI_DRY = "semi_dry", "Semi Dry"
+
+    name = models.CharField(max_length=255)
+    image = models.ImageField(upload_to=wine_image_file_path, blank=True)
+    winery = models.CharField(max_length=255)
+    year = models.PositiveSmallIntegerField()
+    country = models.CharField(max_length=255)
+    region = models.CharField(max_length=255)
+    type = models.ManyToManyField(WineType, blank=True)
+    sweetness = models.CharField(max_length=255, choices=Sweetness.choices)
+    price_tier = models.ManyToManyField(PriceTier, blank=True)
+    abv = models.DecimalField("Abv, %", max_digits=3, decimal_places=1)
+    volume = models.PositiveSmallIntegerField("Volume, ml")
+    price = models.IntegerField("Price, ₴", default=0)
+    description = models.TextField(blank=True)
+    sommelier_notes = models.TextField(blank=True)
+    occasion_tags = models.ManyToManyField(Occasion, blank=True)
+    mood_tags = models.ManyToManyField(Mood, blank=True)
+    flavor_profile = models.ManyToManyField(FlavorProfile, blank=True)
+    food_pairing = models.ManyToManyField(FoodPairing, blank=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.year})"
