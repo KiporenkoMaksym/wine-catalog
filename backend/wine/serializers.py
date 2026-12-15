@@ -15,6 +15,11 @@ class WineListSerializer(WineSerializer):
         read_only=True,
         slug_field="name"
     )
+    sweetness = serializers.SlugRelatedField(
+        many=True,
+        read_only=True,
+        slug_field="name"
+    )
     flavor_profile = serializers.SlugRelatedField(
         many=True,
         read_only=True,
@@ -26,6 +31,7 @@ class WineListSerializer(WineSerializer):
             "id",
             "name",
             "image",
+            "sweetness",
             "country",
             "type",
             "year",
@@ -43,6 +49,11 @@ class WineDetailSerializer(WineSerializer):
         slug_field="name"
     )
     occasion_tags = serializers.SlugRelatedField(
+        many=True,
+        read_only=True,
+        slug_field="name"
+    )
+    sweetness = serializers.SlugRelatedField(
         many=True,
         read_only=True,
         slug_field="name"
@@ -70,6 +81,7 @@ class WineDetailSerializer(WineSerializer):
             "name",
             "image",
             "winery",
+            "sweetness",
             "year",
             "country",
             "region",
