@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from wine.models import Wine
+from wine.permissions import IsAdminOrReadOnly
 from wine.serializers import (
     WineSerializer,
     WineListSerializer,
@@ -13,8 +14,16 @@ from wine.serializers import (
 
 
 class WineViewSet(viewsets.ModelViewSet):
-    queryset = Wine.objects.all()
+    queryset = Wine.objects.prefetch_related(
+        "type",
+        "sweetness",
+        "occasion_tags",
+        "mood_tags",
+        "price_tier",
+        "flavor_profile",
+        "food_pairing")
     serializer_class = WineSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
     @staticmethod
     def _params_to_ints(qs):
@@ -26,6 +35,7 @@ class WineViewSet(viewsets.ModelViewSet):
         mood_tags = self.request.query_params.get("mood_tags")
         price_tier = self.request.query_params.get("price_tier")
         type = self.request.query_params.get("type")
+        sweetness = self.request.query_params.get("sweetness")
         sort = self.request.query_params.get("sort")
         search = self.request.query_params.get("search")
 
@@ -43,6 +53,13 @@ class WineViewSet(viewsets.ModelViewSet):
 
             queryset = queryset.filter(
                 mood_tags__slug__in=mood_list
+            ).distinct()
+
+        if sweetness:
+            sweetness_list = sweetness.split(",")
+
+            queryset = queryset.filter(
+                sweetness__slug__in=sweetness_list
             ).distinct()
 
         if price_tier:

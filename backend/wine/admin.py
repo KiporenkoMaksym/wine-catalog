@@ -9,6 +9,7 @@ from wine.models import (
     Mood,
     WineType,
     PriceTier,
+    Sweetness,
 )
 
 
@@ -20,5 +21,6 @@ admin.site.register(FlavorProfile)
 admin.site.register(FoodPairing)
 admin.site.register(Occasion)
 admin.site.register(Mood)
+admin.site.register(Sweetness)
 admin.site.register(WineType)
 admin.site.register(PriceTier)

@@ -10,6 +10,7 @@ class WineAdminForm(forms.ModelForm):
 
         widgets = {
             "type": forms.CheckboxSelectMultiple,
+            "sweetness": forms.CheckboxSelectMultiple,
             "price_tier": forms.CheckboxSelectMultiple,
             "occasion_tags": forms.CheckboxSelectMultiple,
             "mood_tags": forms.CheckboxSelectMultiple,

@@ -62,6 +62,25 @@ class Occasion(models.Model):
         return self.name
 
 
+class Sweetness(models.Model):
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(
+        max_length=255,
+        unique=True,
+        blank=True,
+        null=True
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
 class Mood(models.Model):
     name = models.CharField(max_length=255)
     slug = models.SlugField(
@@ -104,12 +123,6 @@ def wine_image_file_path(instance, filename):
 
 class Wine(models.Model):
 
-    class Sweetness(models.TextChoices):
-        SWEET = "sweet", "Sweet"
-        SEMI_SWEET = "semi_sweet", "Semi Sweet"
-        DRY = "dry", "Dry"
-        SEMI_DRY = "semi_dry", "Semi Dry"
-
     name = models.CharField(max_length=255)
     image = models.ImageField(upload_to=wine_image_file_path, blank=True)
     winery = models.CharField(max_length=255)
@@ -117,7 +130,7 @@ class Wine(models.Model):
     country = models.CharField(max_length=255)
     region = models.CharField(max_length=255)
     type = models.ManyToManyField(WineType, blank=True)
-    sweetness = models.CharField(max_length=255, choices=Sweetness.choices)
+    sweetness = models.ManyToManyField(Sweetness, blank=True)
     price_tier = models.ManyToManyField(PriceTier, blank=True)
     abv = models.DecimalField("Abv, %", max_digits=3, decimal_places=1)
     volume = models.PositiveSmallIntegerField("Volume, ml")
@@ -128,6 +141,10 @@ class Wine(models.Model):
     mood_tags = models.ManyToManyField(Mood, blank=True)
     flavor_profile = models.ManyToManyField(FlavorProfile, blank=True)
     food_pairing = models.ManyToManyField(FoodPairing, blank=True)
+    stock_quantity = models.PositiveIntegerField(
+        "Number of bottles in stock",
+        default=0,
+    )
 
     def __str__(self):
         return f"{self.name} ({self.year})"
