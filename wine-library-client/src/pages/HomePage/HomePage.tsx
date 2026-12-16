@@ -4,6 +4,7 @@ import { ArrowRight, Award, Gift, Sparkles, Truck } from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
 import { SommelierQuiz } from '../../components/SommelierQuiz/SommelierQuiz';
 import { WineCard } from '../../components/WineCard/WineCard';
+import { WineSets } from '../../components/WineSets/WineSets';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { addToCart } from '../../store/cartSlice';
@@ -127,13 +128,16 @@ export const HomePage: React.FC = () => {
             <WineCard
               key={wine.id}
               wine={wine}
-              onAddToCart={(item) => dispatch(addToCart(item))}
+              onAddToCart={handleAddWine}
             />
           ))}
         </div>
       </section>
 
-      {/* 5. СЕКЦІЯ ПРО НАС */}
+      {/* 5. ДЕГУСТАЦІЙНІ СЕТИ СОМЕЛЬЄ */}
+      <WineSets availableWines={bestsellers} />
+
+      {/* 6. СЕКЦІЯ ПРО НАС */}
       <section id="about" className="container about-section">
         <div className="about-section__card">
           <div className="about-section__text">

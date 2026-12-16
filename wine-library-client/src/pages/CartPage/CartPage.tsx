@@ -1,11 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react';
+import { CheckCircle2, Gift, Minus, Plus, Trash2, Truck } from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
 import { useLanguage } from '../../context/LanguageContext';
 import { clearCart, removeFromCart, updateQuantity } from '../../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import './CartPage.scss';
+
+type GiftWrapOption = 'none' | 'kraft' | 'wood';
+
+const FREE_SHIPPING_THRESHOLD = 2500;
+
+const GIFT_WRAP_PRICES: Record<GiftWrapOption, number> = {
+  none: 0,
+  kraft: 120,
+  wood: 290,
+};
 
 export const CartPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -16,13 +26,25 @@ export const CartPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [comment, setComment] = useState('');
+  const [giftWrap, setGiftWrap] = useState<GiftWrapOption>('none');
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
 
-  const totalAmount = items.reduce(
+  const itemsSubtotal = items.reduce(
     (sum, item) => sum + item.wine.price * item.quantity,
     0
   );
+  const giftWrapPrice = GIFT_WRAP_PRICES[giftWrap];
+  const totalAmount = itemsSubtotal + giftWrapPrice;
+
+  const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - itemsSubtotal);
+  const isFreeShipping = remainingForFreeShipping === 0;
+  const shippingProgress = Math.min(100, (itemsSubtotal / FREE_SHIPPING_THRESHOLD) * 100);
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const sanitized = e.target.value.replace(/[^\d+\s()-]/g, '');
+    setPhone(sanitized);
+  };
 
   const handleOrderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,11 +52,14 @@ export const CartPage: React.FC = () => {
 
     setSubmitting(true);
     try {
+      const wrapNote =
+        giftWrap !== 'none' ? `[Пакування: ${giftWrap} (+${giftWrapPrice} ₴)] ` : '';
+
       const response = await winesApi.createOrder({
         customerName,
         phone,
         deliveryAddress,
-        comment,
+        comment: `${wrapNote}${comment}`.trim(),
         items: items.map((item) => ({
           wineId: item.wine.id,
           quantity: item.quantity,
@@ -87,6 +112,27 @@ export const CartPage: React.FC = () => {
   return (
     <div className="container cart-page">
       <h1>{t('cartHeading')}</h1>
+
+      {/* Прогрес-бар безкоштовної доставки */}
+      <div className={`shipping-bar ${isFreeShipping ? 'is-unlocked' : ''}`}>
+        <div className="shipping-bar__top">
+          <Truck size={18} />
+          <span>
+            {isFreeShipping
+              ? t('freeShippingUnlocked')
+              : t('freeShippingRemaining').replace(
+                  '{amount}',
+                  String(remainingForFreeShipping)
+                )}
+          </span>
+        </div>
+        <div className="shipping-bar__track">
+          <div
+            className="shipping-bar__fill"
+            style={{ width: `${shippingProgress}%` }}
+          />
+        </div>
+      </div>
 
       <div className="cart-page__grid">
         <div className="cart-items">
@@ -151,10 +197,13 @@ export const CartPage: React.FC = () => {
             <span>{t('checkoutPhoneLabel')}</span>
             <input
               type="tel"
+              inputMode="tel"
               required
+              pattern="[0-9+\s()-]{10,20}"
+              maxLength={20}
               placeholder="+380 (__) ___-__-__"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={handlePhoneChange}
             />
           </label>
 
@@ -169,6 +218,32 @@ export const CartPage: React.FC = () => {
             />
           </label>
 
+          {/* Вибір подарункового пакування */}
+          <div className="gift-wrap-box">
+            <span className="gift-wrap-box__label">
+              <Gift size={15} /> {t('giftWrapTitle')}
+            </span>
+
+            {(['none', 'kraft', 'wood'] as GiftWrapOption[]).map((option) => (
+              <label
+                key={option}
+                className={`gift-wrap-option ${giftWrap === option ? 'is-selected' : ''}`}
+              >
+                <input
+                  type="radio"
+                  name="giftWrap"
+                  checked={giftWrap === option}
+                  onChange={() => setGiftWrap(option)}
+                />
+                <span>
+                  {option === 'none' && t('giftWrapNone')}
+                  {option === 'kraft' && t('giftWrapKraft')}
+                  {option === 'wood' && t('giftWrapWood')}
+                </span>
+              </label>
+            ))}
+          </div>
+
           <label>
             <span>{t('checkoutCommentLabel')}</span>
             <textarea
@@ -178,6 +253,25 @@ export const CartPage: React.FC = () => {
               onChange={(e) => setComment(e.target.value)}
             />
           </label>
+
+          <div className="cart-checkout__breakdown">
+            <div>
+              <span>{t('checkoutSubtotalLabel')}</span>
+              <span>{itemsSubtotal} ₴</span>
+            </div>
+            {giftWrapPrice > 0 && (
+              <div>
+                <span>{t('checkoutGiftWrapSummary')}</span>
+                <span>+{giftWrapPrice} ₴</span>
+              </div>
+            )}
+            <div>
+              <span>{t('checkoutDeliveryLabel')}</span>
+              <span className={isFreeShipping ? 'text-gold' : ''}>
+                {isFreeShipping ? t('checkoutDeliveryFree') : t('checkoutDeliveryTariff')}
+              </span>
+            </div>
+          </div>
 
           <div className="cart-checkout__summary">
             <span>{t('checkoutTotalLabel')}</span>

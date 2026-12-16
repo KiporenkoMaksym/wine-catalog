@@ -12,7 +12,7 @@ const translations = {
     navCatalog: 'Каталог',
     navAbout: 'Про нас',
     navContacts: 'Контакти',
-    searchPlaceholder: 'Назва, країна, сорт...',
+    searchPlaceholder: 'Назва, країна...',
     cart: 'Кошик',
     cartOrder: 'Кошик замовлення',
     addToCart: 'У кошик',
@@ -168,6 +168,25 @@ const translations = {
     ageGateDeniedText:
       'Вибачте, перегляд каталогу та замовлення алкогольної продукції дозволені лише особам, які досягли 18-річного віку.',
     ageGateBackBtn: 'Повернутися назад',
+    
+    // Cart Upsell & Shipping Progress
+    freeShippingRemaining: 'Додайте товарів ще на {amount} ₴ — і доставка буде безкоштовною',
+    freeShippingUnlocked: 'Вітаємо! Вам доступна безкоштовна доставка Новою Поштою',
+    giftWrapTitle: 'Подарункове пакування',
+    giftWrapNone: 'Без додаткового пакування',
+    giftWrapKraft: 'Крафтова коробка зі стрічкою (+120 ₴)',
+    giftWrapWood: 'Деревʼяний пенал сомельє (+290 ₴)',
+    checkoutSubtotalLabel: 'Товари:',
+    checkoutGiftWrapSummary: 'Пакування:',
+    checkoutDeliveryLabel: 'Доставка:',
+    checkoutDeliveryFree: 'Безкоштовно',
+    checkoutDeliveryTariff: 'За тарифами перевізника',
+
+    // Wine Sets
+    setsTitle: 'Дегустаційні сети сомельє',
+    setsSubtitle: 'Готові добірки зі знижкою 15% для вечора або подарунка',
+    setsBadge: 'Вигода -{discount}%',
+    setsAddBtn: 'Додати сет у кошик',
   },
   en: {
     // Header & Navigation
@@ -178,7 +197,7 @@ const translations = {
     navCatalog: 'Catalog',
     navAbout: 'About Us',
     navContacts: 'Contacts',
-    searchPlaceholder: 'Name, country, grape...',
+    searchPlaceholder: 'Name, country...',
     cart: 'Cart',
     cartOrder: 'Shopping Cart',
     addToCart: 'Add to Cart',
@@ -334,6 +353,25 @@ const translations = {
     ageGateDeniedText:
       'Sorry, browsing the catalog and ordering alcoholic beverages is permitted only for individuals aged 18 and older.',
     ageGateBackBtn: 'Go Back',
+
+    // Cart Upsell & Shipping Progress
+    freeShippingRemaining: 'Add {amount} ₴ more to unlock free delivery',
+    freeShippingUnlocked: 'Congratulations! You unlocked free Nova Poshta delivery',
+    giftWrapTitle: 'Gift Packaging',
+    giftWrapNone: 'No extra packaging',
+    giftWrapKraft: 'Craft Gift Box with Ribbon (+120 ₴)',
+    giftWrapWood: 'Sommelier Wooden Case (+290 ₴)',
+    checkoutSubtotalLabel: 'Items:',
+    checkoutGiftWrapSummary: 'Packaging:',
+    checkoutDeliveryLabel: 'Delivery:',
+    checkoutDeliveryFree: 'Free',
+    checkoutDeliveryTariff: 'Carrier rates apply',
+
+    // Wine Sets
+    setsTitle: 'Sommelier Tasting Sets',
+    setsSubtitle: 'Curated collections with 15% off for an evening or a gift',
+    setsBadge: 'Save {discount}%',
+    setsAddBtn: 'Add Set to Cart',
   },
 } as const;
 
