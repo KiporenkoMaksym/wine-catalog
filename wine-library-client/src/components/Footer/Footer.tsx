@@ -49,10 +49,13 @@ export const Footer: React.FC = () => {
               <Link to="/">{t('navHome')}</Link>
             </li>
             <li>
-              <a href="/#sommelier">{t('navSommelier')}</a>
+              <Link to="/#sommelier">{t('navSommelier')}</Link>
             </li>
             <li>
               <Link to="/catalog">{t('footerCatalogLink')}</Link>
+            </li>
+            <li>
+              <Link to="/#about">{t('navAbout')}</Link>
             </li>
             <li>
               <Link to="/cart">{t('cartOrder')}</Link>

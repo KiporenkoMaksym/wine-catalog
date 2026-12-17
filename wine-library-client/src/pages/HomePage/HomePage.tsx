@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Award, Gift, Sparkles, Truck } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Gift,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+  ThermometerSnowflake,
+  Truck,
+  Wine as WineIcon,
+} from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
 import { SommelierQuiz } from '../../components/SommelierQuiz/SommelierQuiz';
 import { WineCard } from '../../components/WineCard/WineCard';
@@ -9,7 +19,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { addToCart } from '../../store/cartSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { Wine } from '../../types/wine';
+import  { Wine } from '../../types/wine';
 import './HomePage.scss';
 
 export const HomePage: React.FC = () => {
@@ -137,28 +147,72 @@ export const HomePage: React.FC = () => {
       {/* 5. ДЕГУСТАЦІЙНІ СЕТИ СОМЕЛЬЄ */}
       <WineSets availableWines={bestsellers} />
 
-      {/* 6. СЕКЦІЯ ПРО НАС */}
+{/* 6. СЕКЦІЯ ПРО НАС */}
       <section id="about" className="container about-section">
         <div className="about-section__card">
-          <div className="about-section__text">
-            <span className="about-section__label">{t('aboutLabel')}</span>
-            <h2>{t('aboutTitle')}</h2>
-            <p>{t('aboutText')}</p>
+          <div className="about-section__top">
+            <div className="about-section__text">
+              <span className="about-section__label">{t('aboutLabel')}</span>
+              <h2>{t('aboutTitle')}</h2>
+              <p>{t('aboutText')}</p>
+
+              <blockquote className="about-section__quote">
+                <Quote size={18} />
+                <span>{t('aboutQuote')}</span>
+              </blockquote>
+            </div>
+
+            <div className="about-section__stats">
+              <div className="stat-box">
+                <strong>500+</strong>
+                <span>{t('statPositions')}</span>
+              </div>
+              <div className="stat-box">
+                <strong>18</strong>
+                <span>{t('statRegions')}</span>
+              </div>
+              <div className="stat-box">
+                <strong>98%</strong>
+                <span>{t('statAccuracy')}</span>
+              </div>
+            </div>
           </div>
 
-          <div className="about-section__stats">
-            <div className="stat-box">
-              <strong>500+</strong>
-              <span>{t('statPositions')}</span>
+          {/* 3 принципи винотеки */}
+          <div className="about-section__pillars">
+            <div className="about-pillar">
+              <div className="about-pillar__icon">
+                <WineIcon size="{20}"/>
+              </div>
+              <h3>{t('aboutPillar1Title')}</h3>
+              <p>{t('aboutPillar1Desc')}</p>
             </div>
-            <div className="stat-box">
-              <strong>18</strong>
-              <span>{t('statRegions')}</span>
+
+            <div className="about-pillar">
+              <div className="about-pillar__icon">
+                <ThermometerSnowflake size={20} />
+              </div>
+              <h3>{t('aboutPillar2Title')}</h3>
+              <p>{t('aboutPillar2Desc')}</p>
             </div>
-            <div className="stat-box">
-              <strong>98%</strong>
-              <span>{t('statAccuracy')}</span>
+
+            <div className="about-pillar">
+              <div className="about-pillar__icon">
+                <ShieldCheck size={20} />
+              </div>
+              <h3>{t('aboutPillar3Title')}</h3>
+              <p>{t('aboutPillar3Desc')}</p>
             </div>
+          </div>
+
+          {/* Кнопки переходу */}
+          <div className="about-section__actions">
+            <Link to="/catalog" className="btn-gold">
+              {t('aboutCtaCatalog')} <ArrowRight size={17} />
+            </Link>
+            <a href="#sommelier" className="btn-secondary">
+              {t('aboutCtaSommelier')}
+            </a>
           </div>
         </div>
       </section>

@@ -39,7 +39,7 @@ const translations = {
     promoGiftTitle: 'Подарункові релізи',
     promoGiftDesc: 'Безпрограшні вина у преміальному оформленні',
     promoDeliveryTitle: 'Безкоштовна доставка',
-    promoDeliveryDesc: 'У термобоксах при замовленні від 1500 ₴',
+    promoDeliveryDesc: 'У термобоксах при замовленні від 2500 ₴',
 
     // HomePage - Sommelier Section
     sommelierHeading: 'Ваш персональний віртуальний сомельє',
@@ -187,6 +187,17 @@ const translations = {
     setsSubtitle: 'Готові добірки зі знижкою 15% для вечора або подарунка',
     setsBadge: 'Вигода -{discount}%',
     setsAddBtn: 'Додати сет у кошик',
+
+    // About Section Enrichment
+    aboutPillar1Title: 'Прямий відбір із виноробень',
+    aboutPillar1Desc: 'Співпрацюємо з сімейними господарствами Європи та Нового Світу без зайвих посередників.',
+    aboutPillar2Title: 'Правильне зберігання',
+    aboutPillar2Desc: 'Підтримуємо стабільну температуру 12–14°C та вологість, щоб кожна пляшка зберегла характер.',
+    aboutPillar3Title: 'Без винного снобізму',
+    aboutPillar3Desc: 'Допомагаємо обрати вино під ваш настрій і страву простою мовою, а не складними термінами.',
+    aboutQuote: '«Найкраще вино — не найдорожче на полиці, а те, яке ідеально пасує до вашого вечора та компанії.»',
+    aboutCtaCatalog: 'Переглянути всю колекцію',
+    aboutCtaSommelier: 'Підібрати із сомельє',
   },
   en: {
     // Header & Navigation
@@ -224,7 +235,7 @@ const translations = {
     promoGiftTitle: 'Gift Releases',
     promoGiftDesc: 'Foolproof wines in premium packaging',
     promoDeliveryTitle: 'Free Delivery',
-    promoDeliveryDesc: 'In thermal boxes on orders over 1500 ₴',
+    promoDeliveryDesc: 'In thermal boxes on orders over 2500 ₴',
 
     // HomePage - Sommelier Section
     sommelierHeading: 'Your Personal Virtual Sommelier',
@@ -372,6 +383,17 @@ const translations = {
     setsSubtitle: 'Curated collections with 15% off for an evening or a gift',
     setsBadge: 'Save {discount}%',
     setsAddBtn: 'Add Set to Cart',
+
+    // About Section Enrichment
+    aboutPillar1Title: 'Direct Winery Sourcing',
+    aboutPillar1Desc: 'We partner directly with family-owned estates across Europe and the New World.',
+    aboutPillar2Title: 'Cellar-Grade Storage',
+    aboutPillar2Desc: 'Controlled 12–14°C temperature and humidity preserve the authentic character of every bottle.',
+    aboutPillar3Title: 'Zero Wine Snobbery',
+    aboutPillar3Desc: 'We help match bottles to your mood and dinner in plain language, without intimidating jargon.',
+    aboutQuote: '“The best wine isn’t the most expensive one on the shelf — it’s the one that fits your evening and company.”',
+    aboutCtaCatalog: 'Explore Full Collection',
+    aboutCtaSommelier: 'Match with Sommelier',
   },
 } as const;
 
