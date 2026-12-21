@@ -1,4 +1,5 @@
 import os
+import secrets
 import uuid
 
 from django.db import models
@@ -124,6 +125,12 @@ def wine_image_file_path(instance, filename):
 class Wine(models.Model):
 
     name = models.CharField(max_length=255)
+    barcode = models.CharField(
+        max_length=13,
+        unique=True,
+        null=True,
+        blank=True,
+    )
     image = models.ImageField(upload_to=wine_image_file_path, blank=True)
     winery = models.CharField(max_length=255)
     year = models.PositiveSmallIntegerField()
@@ -145,6 +152,27 @@ class Wine(models.Model):
         "Number of bottles in stock",
         default=0,
     )
+
+    def generate_barcode(self):
+        while True:
+            digits = f"{secrets.randbelow(10 ** 12):012d}"
+
+            checksum = sum(
+                int(digit) * (1 if index % 2 == 0 else 3)
+                for index, digit in enumerate(digits)
+            )
+
+            check_digit = (10 - checksum % 10) % 10
+            barcode = digits + str(check_digit)
+
+            if not Wine.objects.filter(barcode=barcode).exists():
+                return barcode
+
+    def save(self, *args, **kwargs):
+        if not self.barcode:
+            self.barcode = self.generate_barcode()
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.name} ({self.year})"
