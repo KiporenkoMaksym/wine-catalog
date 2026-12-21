@@ -19,7 +19,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
 import { addToCart } from '../../store/cartSlice';
 import { useAppDispatch } from '../../store/hooks';
-import  { Wine } from '../../types/wine';
+import { Wine } from '../../types/wine';
 import './HomePage.scss';
 
 export const HomePage: React.FC = () => {
@@ -35,7 +35,13 @@ export const HomePage: React.FC = () => {
     });
   }, []);
 
-  const handleAddWine = (wine: Wine) => {
+  // Для WineCard: тост показує сама картка
+  const handleAddToCartOnly = (wine: Wine) => {
+    dispatch(addToCart(wine));
+  };
+
+  // Для SommelierQuiz: квіз тост не показує, тому робимо це тут
+  const handleAddWineWithToast = (wine: Wine) => {
     dispatch(addToCart(wine));
     showCartToast({
       id: wine.id,
@@ -77,29 +83,29 @@ export const HomePage: React.FC = () => {
 
       {/* 2. ПРОМО-БАНЕРИ ДОБІРОК */}
       <section className="container promo-banners">
-        <Link to="/catalog?mood=festive" className="promo-card">
+        <div className="promo-card">
           <Award size={26} className="promo-card__icon" />
           <div>
             <h3>{t('promoSommelierTitle')}</h3>
             <p>{t('promoSommelierDesc')}</p>
           </div>
-        </Link>
+        </div>
 
-        <Link to="/catalog?occasion=gift" className="promo-card">
+        <div className="promo-card">
           <Gift size={26} className="promo-card__icon" />
           <div>
             <h3>{t('promoGiftTitle')}</h3>
             <p>{t('promoGiftDesc')}</p>
           </div>
-        </Link>
+        </div>
 
-        <Link to="/catalog" className="promo-card">
+        <div className="promo-card">
           <Truck size={26} className="promo-card__icon" />
           <div>
             <h3>{t('promoDeliveryTitle')}</h3>
             <p>{t('promoDeliveryDesc')}</p>
           </div>
-        </Link>
+        </div>
       </section>
 
       {/* 3. ІНТЕРАКТИВНИЙ ВІРТУАЛЬНИЙ СОМЕЛЬЄ */}
@@ -110,7 +116,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <SommelierQuiz
-          onAddToCart={handleAddWine}
+          onAddToCart={handleAddWineWithToast}
           onShowAllCatalog={(answers) => {
             const params = new URLSearchParams();
             if (answers.occasion) params.set('occasion', answers.occasion);
@@ -138,7 +144,7 @@ export const HomePage: React.FC = () => {
             <WineCard
               key={wine.id}
               wine={wine}
-              onAddToCart={handleAddWine}
+              onAddToCart={handleAddToCartOnly}
             />
           ))}
         </div>
@@ -147,7 +153,7 @@ export const HomePage: React.FC = () => {
       {/* 5. ДЕГУСТАЦІЙНІ СЕТИ СОМЕЛЬЄ */}
       <WineSets availableWines={bestsellers} />
 
-{/* 6. СЕКЦІЯ ПРО НАС */}
+      {/* 6. СЕКЦІЯ ПРО НАС */}
       <section id="about" className="container about-section">
         <div className="about-section__card">
           <div className="about-section__top">
@@ -182,7 +188,7 @@ export const HomePage: React.FC = () => {
           <div className="about-section__pillars">
             <div className="about-pillar">
               <div className="about-pillar__icon">
-                <WineIcon size="{20}"/>
+                <WineIcon size={20} />
               </div>
               <h3>{t('aboutPillar1Title')}</h3>
               <p>{t('aboutPillar1Desc')}</p>

@@ -5,6 +5,7 @@ import { useToast } from '../../context/ToastContext';
 import { addToCart } from '../../store/cartSlice';
 import { useAppDispatch } from '../../store/hooks';
 import { Wine } from '../../types/wine';
+import { addSetToCart } from '../../store/cartSlice';
 import './WineSets.scss';
 
 interface WineSetItem {
@@ -49,28 +50,28 @@ export const WineSets: React.FC<WineSetsProps> = ({ availableWines }) => {
     },
   ];
 
-  const handleAddSet = (set: WineSetItem) => {
-    set.wines.forEach((wine) => {
-      const discountedWine: Wine = {
-        ...wine,
-        price: Math.round(wine.price * (1 - set.discountPercent / 100)),
-      };
-      dispatch(addToCart(discountedWine));
-    });
+const handleAddSet = (set: WineSetItem) => {
+  dispatch(
+    addSetToCart({
+      setId: set.id,
+      discountPercent: set.discountPercent,
+      wines: set.wines,
+    })
+  );
 
-    const firstWine = set.wines[0];
-    const totalSetPrice = set.wines.reduce(
-      (sum, w) => sum + Math.round(w.price * (1 - set.discountPercent / 100)),
-      0
-    );
+  const firstWine = set.wines[0];
+  const totalSetPrice = set.wines.reduce(
+    (sum, w) => sum + Math.round(w.price * (1 - set.discountPercent / 100)),
+    0
+  );
 
-    showCartToast({
-      id: set.id,
-      name: lang === 'uk' ? set.titleUk : set.titleEn,
-      price: totalSetPrice,
-      image: firstWine.imageUrl,
-    });
-  };
+  showCartToast({
+    id: set.id,
+    name: lang === 'uk' ? set.titleUk : set.titleEn,
+    price: totalSetPrice,
+    image: firstWine.imageUrl,
+  });
+};
 
   return (
     <section className="wine-sets container">

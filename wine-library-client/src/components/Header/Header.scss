@@ -43,17 +43,23 @@
   &__nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 22px;
     font-size: 14px;
     color: $text-secondary;
 
     a {
+      white-space: nowrap;
       transition: color 0.2s ease;
 
       &:hover,
       &.active {
         color: $accent-gold;
       }
+    }
+
+    @media (max-width: 1120px) {
+      gap: 16px;
+      font-size: 13px;
     }
 
     @media (max-width: 960px) {
@@ -64,20 +70,22 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex-shrink: 0;
   }
 
   &__cart-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 16px;
+    padding: 9px 14px;
     border-radius: $radius-sm;
     background: rgba($accent-gold, 0.12);
     border: 1px solid rgba($accent-gold, 0.35);
     color: $accent-gold;
     font-size: 14px;
     font-weight: 500;
+    white-space: nowrap;
     flex-shrink: 0;
     transition: background 0.2s ease;
 
@@ -143,9 +151,13 @@
 
   &:hover,
   &--open {
-    width: 240px;
+    width: 220px;
     border-color: rgba($accent-gold, 0.45);
     background: $bg-card;
+
+    @media (max-width: 1120px) {
+      width: 175px;
+    }
 
     @media (max-width: 520px) {
       width: 170px;
@@ -200,10 +212,10 @@
       color: $text-primary;
     }
   }
-  
-  .site-header__lang {
+}
+
+.site-header__lang {
   @media (max-width: 440px) {
     display: none;
   }
-}
 }

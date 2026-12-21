@@ -104,6 +104,12 @@
     }
   }
 
+  &__contacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
   &__schedule {
     display: flex;
     align-items: center;

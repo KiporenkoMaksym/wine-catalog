@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Gift, Minus, Plus, Trash2, Truck } from 'lucide-react';
 import { winesApi } from '../../api/winesApi';
 import { useLanguage } from '../../context/LanguageContext';
-import { clearCart, removeFromCart, updateQuantity } from '../../store/cartSlice';
+import {
+  clearCart,
+  getLineId,
+  removeFromCart,
+  updateQuantity,
+} from '../../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import './CartPage.scss';
 
@@ -136,47 +141,56 @@ export const CartPage: React.FC = () => {
 
       <div className="cart-page__grid">
         <div className="cart-items">
-          {items.map(({ wine, quantity }) => (
-            <div key={wine.id} className="cart-item">
-              <img src={wine.imageUrl} alt={wine.name} />
+          {items.map((item) => {
+            const { wine, quantity } = item;
+            const lineId = getLineId(item);
 
-              <div className="cart-item__info">
-                <Link to={`/catalog/${wine.id}`}>
-                  <h3>{wine.name}</h3>
-                </Link>
-                <span>
-                  {wine.country} • {wine.price} ₴ / {t('cartPerUnit')}
-                </span>
-              </div>
+            return (
+              <div key={lineId} className="cart-item">
+                <img src={wine.imageUrl} alt={wine.name} />
 
-              <div className="cart-item__qty">
+                <div className="cart-item__info">
+                  <Link to={`/catalog/${wine.id}`}>
+                    <h3>{wine.name}</h3>
+                  </Link>
+                  <span>
+                    {wine.country} • {wine.price} ₴ / {t('cartPerUnit')}
+                  </span>
+                </div>
+
+                <div className="cart-item__qty">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatch(updateQuantity({ lineId, quantity: quantity - 1 }))
+                    }
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span>{quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatch(updateQuantity({ lineId, quantity: quantity + 1 }))
+                    }
+                  >
+                    <Plus size={16} />
+                  </button>
+                </div>
+
+                <div className="cart-item__total">{wine.price * quantity} ₴</div>
+
                 <button
                   type="button"
-                  onClick={() => dispatch(updateQuantity({ id: wine.id, quantity: quantity - 1 }))}
+                  className="cart-item__remove"
+                  onClick={() => dispatch(removeFromCart(lineId))}
+                  aria-label={t('cartRemoveLabel')}
                 >
-                  <Minus size={16} />
-                </button>
-                <span>{quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => dispatch(updateQuantity({ id: wine.id, quantity: quantity + 1 }))}
-                >
-                  <Plus size={16} />
+                  <Trash2 size={18} />
                 </button>
               </div>
-
-              <div className="cart-item__total">{wine.price * quantity} ₴</div>
-
-              <button
-                type="button"
-                className="cart-item__remove"
-                onClick={() => dispatch(removeFromCart(wine.id))}
-                aria-label={t('cartRemoveLabel')}
-              >
-                <Trash2 size={18} />
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <form className="cart-checkout" onSubmit={handleOrderSubmit}>
