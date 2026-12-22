@@ -2,7 +2,6 @@ import React from 'react';
 import { PackageCheck, ShoppingBag } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useToast } from '../../context/ToastContext';
-import { addToCart } from '../../store/cartSlice';
 import { useAppDispatch } from '../../store/hooks';
 import { Wine } from '../../types/wine';
 import { addSetToCart } from '../../store/cartSlice';
