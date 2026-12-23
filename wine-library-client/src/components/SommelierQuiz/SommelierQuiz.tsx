@@ -45,6 +45,7 @@ export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
   const [answers, setAnswers] = useState<QuizAnswers>({
     occasion: 'gift',
     mood: 'festive',
+    priceTier: 'below_average',
   });
   const [recommendations, setRecommendations] = useState<Wine[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
