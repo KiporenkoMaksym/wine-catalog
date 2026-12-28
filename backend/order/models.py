@@ -40,6 +40,10 @@ class Order(models.Model):
         choices=Packaging.choices,
         default=Packaging.NONE,
     )
+    packaging_price = models.IntegerField(
+        "Packaging price",
+        default=0,
+    )
 
     PACKAGING_PRICES = {
         Packaging.NONE: 0,
@@ -131,7 +135,7 @@ class OrderItem(models.Model):
         order.total_amount = sum(
             item.price * item.quantity
             for item in order.items.all()
-        )
+        ) + order.packaging_price
         order.save(update_fields=["total_amount"])
 
         return result

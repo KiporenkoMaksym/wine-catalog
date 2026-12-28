@@ -22,11 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 load_dotenv(BASE_DIR.parent / ".env")
-SECRET_KEY = os.environ.get (
-    "DJANGO_SECRET_KEY",
-    "django-insecure-y1x0q6l#feh5#-!or6#t0zb)"
-    "p^v9jy3yj25g1y=s#q!w@h3nm&"
-)
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG") == "True"
@@ -36,6 +32,12 @@ ALLOWED_HOSTS = []
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+
+STRIPE_PUBLIC_KEY = os.getenv("STRIPE_PUBLIC_KEY")
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
+STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
+
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 # Application definition
 
@@ -50,6 +52,7 @@ INSTALLED_APPS = [
     "user",
     "order",
     "wine",
+    "payment",
 ]
 
 MIDDLEWARE = [
