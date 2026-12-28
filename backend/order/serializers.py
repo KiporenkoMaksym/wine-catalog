@@ -1,3 +1,4 @@
+
 from django.db import transaction
 from rest_framework import serializers
 
@@ -54,10 +55,12 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True)
+
     created_at = serializers.DateTimeField(
         format="%Y-%m-%d %H:%M",
         read_only=True,
     )
+
     class Meta:
         model = Order
         fields = (
@@ -68,13 +71,17 @@ class OrderSerializer(serializers.ModelSerializer):
             "nova_poshta_branch",
             "items",
             "comment",
+            "packaging",
+            "packaging_price",
             "total_amount",
             "status",
             "payment_status",
             "created_at",
         )
+
         read_only_fields = (
             "id",
+            "packaging_price",
             "total_amount",
             "status",
             "payment_status",
@@ -108,22 +115,22 @@ class OrderSerializer(serializers.ModelSerializer):
 
         order = Order.objects.create(**validated_data)
 
-        total_amount = 0
-
         for item_data in items_data:
             wine = item_data["wine"]
             quantity = item_data["quantity"]
 
-            item = OrderItem.objects.create(
+            OrderItem.objects.create(
                 order=order,
                 wine=wine,
                 quantity=quantity,
                 price=wine.price,
             )
 
-            total_amount += item.subtotal
+        items_total = sum(
+            item.subtotal for item in order.items.all()
+        )
 
-        order.total_amount = total_amount
+        order.total_amount = items_total + order.packaging_price
         order.save(update_fields=["total_amount"])
 
         return order
