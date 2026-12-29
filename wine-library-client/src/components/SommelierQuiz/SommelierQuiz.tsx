@@ -36,28 +36,63 @@ const BUDGETS: { value: PriceTier; labelKey: TranslationKey; hintKey: Translatio
   { value: 'premium', labelKey: 'budgetPremium', hintKey: 'budgetPremiumHint' },
 ];
 
+/** Прибирає порожні значення, щоб вони не потрапляли в запит */
+const compact = (answers: QuizAnswers): QuizAnswers =>
+  Object.fromEntries(Object.entries(answers).filter(([, value]) => Boolean(value)));
+
 export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
   onAddToCart,
   onShowAllCatalog,
 }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [step, setStep] = useState<number>(1);
-  const [answers, setAnswers] = useState<QuizAnswers>({
-    occasion: 'gift',
-    mood: 'festive',
-    priceTier: 'below_average',
-  });
+  // Нічого не обрано наперед: у запит потрапляє лише те, що вибрав користувач
+  const [answers, setAnswers] = useState<QuizAnswers>({});
   const [recommendations, setRecommendations] = useState<Wine[]>([]);
+  const [relaxed, setRelaxed] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
 
-    winesApi
-      .getWines({ ...answers, limit: 2 })
-      .then((res) => {
-        if (active) setRecommendations(res.items);
+    const { occasion, mood, priceTier } = answers;
+
+    // Від точного запиту до м'якшого: все, без бюджету, без настрою, без нагоди
+    const attempts = [{ occasion, mood, priceTier }, { occasion, mood }, { occasion }, {}]
+      .map(compact)
+      .filter(
+        (attempt, index, all) =>
+          all.findIndex((other) => JSON.stringify(other) === JSON.stringify(attempt)) === index
+      );
+
+    const load = async () => {
+      for (let i = 0; i < attempts.length; i += 1) {
+        let items: Wine[] = [];
+        try {
+          const res = await winesApi.getWines({ ...attempts[i], limit: 2 });
+          items = res.items;
+        } catch (error) {
+          // Помилка однієї спроби не має зупиняти послаблення критеріїв
+          console.warn('Sommelier quiz request failed', attempts[i], error);
+        }
+        if (!active) return;
+
+        const isLast = i === attempts.length - 1;
+        if (items.length > 0 || isLast) {
+          setRecommendations(items);
+          setRelaxed(i > 0 && items.length > 0);
+          return;
+        }
+      }
+    };
+
+    load()
+      .catch(() => {
+        if (active) {
+          setRecommendations([]);
+          setRelaxed(false);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -67,6 +102,10 @@ export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
       active = false;
     };
   }, [answers]);
+
+  const handleShowAll = () => {
+    onShowAllCatalog(compact(answers));
+  };
 
   return (
     <section className="sommelier-section">
@@ -151,11 +190,7 @@ export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
               {t('quizNext')}
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={() => onShowAllCatalog(answers)}
-              className="btn-gold"
-            >
+            <button type="button" onClick={handleShowAll} className="btn-gold">
               {t('quizShowAll')}
             </button>
           )}
@@ -164,6 +199,15 @@ export const SommelierQuiz: React.FC<SommelierQuizProps> = ({
 
       <div className="sommelier-results">
         <h3>{t('quizResultsHeading')}</h3>
+
+        {!loading && relaxed && (
+          <p className="sommelier-results__note">
+            {lang === 'en'
+              ? 'No exact matches for all criteria. Closest picks:'
+              : 'Точних збігів за всіма критеріями немає. Найближчі варіанти:'}
+          </p>
+        )}
+
         {loading ? (
           <p>{t('quizLoading')}</p>
         ) : recommendations.length === 0 ? (
