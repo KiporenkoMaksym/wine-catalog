@@ -65,7 +65,7 @@ export const MOCK_WINES: Wine[] = [
     reviewsCount: 34,
     inStock: true,
     isBestseller: true,
-    imageUrl: 'https://www.pintowines.ie/wp-content/uploads/2026/03/IMG_2069-scaled-1.webp',
+    imageUrl: 'https://www.ocado.com/images-v3/eafa5127-d256-497b-9609-4869092accd6/5deb657c-1ad9-4b9b-857a-f1fbaaab15cd/500x500.jpg',
     description: 'Яскраве біле вино з виразними нотами маракуї, лайму та свіжоскошеної трави.',
     sommelierNote: 'Безпрограшний варіант для подарунка поціновувачам білих вин.',
     occasionTags: ['gift', 'dinner'],
