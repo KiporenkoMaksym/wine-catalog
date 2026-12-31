@@ -21,8 +21,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("wines/", include("wine.urls", namespace="wine")),
-    path("orders/", include("order.urls", namespace="order")),
-    path("payments/", include("payment.urls", namespace="payment")),
-    path("api-auth/", include("rest_framework.urls")),
+    path("api/wines/", include("wine.urls", namespace="wine")),
+    path("api/orders/", include("order.urls", namespace="order")),
+    path("api/payments/", include("payment.urls", namespace="payment")),
+    path("api/api-auth/", include("rest_framework.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

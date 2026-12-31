@@ -155,7 +155,7 @@ export const CatalogPage: React.FC = () => {
               ['gift', t('occasionGift')],
               ['dinner', t('occasionDinner')],
               ['holiday', t('occasionHoliday')],
-              ['self', t('occasionSelf')],
+              ['for_self', t('occasionSelf')],
             ]}
           />
           <FilterGroup

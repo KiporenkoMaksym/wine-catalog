@@ -1,15 +1,10 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, Gift, Minus, Plus, Trash2, Truck } from 'lucide-react';
-import { winesApi } from '../../api/winesApi';
-import { useLanguage } from '../../context/LanguageContext';
-import {
-  clearCart,
-  getLineId,
-  removeFromCart,
-  updateQuantity,
-} from '../../store/cartSlice';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import React, {useState} from 'react';
+import {Link} from 'react-router-dom';
+import {Gift, Minus, Plus, Trash2, Truck} from 'lucide-react';
+import {winesApi} from '../../api/winesApi';
+import {useLanguage} from '../../context/LanguageContext';
+import {getLineId, removeFromCart, updateQuantity,} from '../../store/cartSlice';
+import {useAppDispatch, useAppSelector} from '../../store/hooks';
 import './CartPage.scss';
 
 type GiftWrapOption = 'none' | 'kraft' | 'wood';
@@ -33,7 +28,6 @@ export const CartPage: React.FC = () => {
   const [comment, setComment] = useState('');
   const [giftWrap, setGiftWrap] = useState<GiftWrapOption>('none');
   const [submitting, setSubmitting] = useState(false);
-  const [orderNumber, setOrderNumber] = useState<string | null>(null);
 
   const itemsSubtotal = items.reduce(
     (sum, item) => sum + item.wine.price * item.quantity,
@@ -52,48 +46,47 @@ export const CartPage: React.FC = () => {
   };
 
   const handleOrderSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!customerName.trim() || !phone.trim() || !deliveryAddress.trim()) return;
+  e.preventDefault();
 
-    setSubmitting(true);
-    try {
-      const wrapNote =
-        giftWrap !== 'none' ? `[Пакування: ${giftWrap} (+${giftWrapPrice} ₴)] ` : '';
-
-      const response = await winesApi.createOrder({
-        customerName,
-        phone,
-        deliveryAddress,
-        comment: `${wrapNote}${comment}`.trim(),
-        items: items.map((item) => ({
-          wineId: item.wine.id,
-          quantity: item.quantity,
-          price: item.wine.price,
-        })),
-        totalAmount,
-      });
-
-      setOrderNumber(response.orderId);
-      dispatch(clearCart());
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  if (orderNumber) {
-    return (
-      <div className="container cart-page">
-        <div className="cart-success">
-          <CheckCircle2 size={56} color="#d4af37" />
-          <h2>{t('cartOrderSuccessTitle').replace('{id}', orderNumber)}</h2>
-          <p>{t('cartOrderSuccessText')}</p>
-          <Link to="/catalog" className="btn-gold">
-            {t('cartBackToCatalog')}
-          </Link>
-        </div>
-      </div>
-    );
+  if (!customerName.trim() || !phone.trim() || !deliveryAddress.trim()) {
+    return;
   }
+
+  setSubmitting(true);
+
+  try {
+    const response = await winesApi.createOrder({
+      customerName,
+      phone,
+      deliveryAddress,
+      comment,
+      giftWrap,
+      items: items.map((item) => ({
+        wineId: item.wine.id,
+        quantity: item.quantity,
+        price: item.wine.price,
+      })),
+      totalAmount,
+    });
+
+    if (!response.checkout_url) {
+      throw new Error(
+        response.message || 'Не вдалося створити платіж Stripe.'
+      );
+    }
+
+    window.location.href = response.checkout_url;
+  } catch (error) {
+    console.error('Order creation error:', error);
+    alert(
+      error instanceof Error
+        ? error.message
+        : 'Помилка під час оформлення замовлення.'
+    );
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   if (items.length === 0) {
     return (

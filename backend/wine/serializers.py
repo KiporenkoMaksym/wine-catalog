@@ -4,33 +4,67 @@ from wine.models import Wine
 
 
 class WineSerializer(serializers.ModelSerializer):
+    imageUrl = serializers.ImageField(
+        source="image",
+        read_only=True
+    )
+
+    sommelierNote = serializers.CharField(
+        source="sommelier_notes",
+        read_only=True
+    )
+
+    occasionTags = serializers.SlugRelatedField(
+        source="occasion_tags",
+        many=True,
+        read_only=True,
+        slug_field="slug"
+    )
+
+    moodTags = serializers.SlugRelatedField(
+        source="mood_tags",
+        many=True,
+        read_only=True,
+        slug_field="slug"
+    )
+
+    flavorProfile = serializers.SlugRelatedField(
+        source="flavor_profile",
+        many=True,
+        read_only=True,
+        slug_field="name"
+    )
+
+    foodPairing = serializers.SlugRelatedField(
+        source="food_pairing",
+        many=True,
+        read_only=True,
+        slug_field="name"
+    )
+
     class Meta:
         model = Wine
         fields = "__all__"
 
 
 class WineListSerializer(WineSerializer):
-    type = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    sweetness = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    flavor_profile = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
+
+    type = serializers.SerializerMethodField()
+    def get_type(self, obj):
+        wine_type = obj.type.first()
+        return wine_type.slug if wine_type else None
+
+    sweetness = serializers.SerializerMethodField()
+    def get_sweetness(self, obj):
+        sweetness = obj.sweetness.first()
+        return sweetness.slug if sweetness else None
+
     class Meta:
         model = Wine
         fields = (
             "id",
             "name",
-            "image",
+            "imageUrl",
             "sweetness",
             "country",
             "type",
@@ -38,64 +72,44 @@ class WineListSerializer(WineSerializer):
             "volume",
             "abv",
             "price",
-            "flavor_profile",
+            "flavorProfile",
         )
 
 
 class WineDetailSerializer(WineSerializer):
-    type = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    occasion_tags = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    sweetness = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    mood_tags = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    flavor_profile = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
-    food_pairing = serializers.SlugRelatedField(
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
+
+    type = serializers.SerializerMethodField()
+    def get_type(self, obj):
+        wine_type = obj.type.first()
+        return wine_type.slug if wine_type else None
+
+    sweetness = serializers.SerializerMethodField()
+    def get_sweetness(self, obj):
+        sweetness = obj.sweetness.first()
+        return sweetness.slug if sweetness else None
+
 
     class Meta:
         model = Wine
         fields = (
             "id",
             "name",
-            "image",
+            "imageUrl",
             "winery",
             "sweetness",
             "year",
             "country",
             "region",
             "type",
-            "sweetness",
             "volume",
             "abv",
             "price",
             "description",
-            "sommelier_notes",
-            "occasion_tags",
-            "mood_tags",
-            "flavor_profile",
-            "food_pairing",
+            "sommelierNote",
+            "occasionTags",
+            "moodTags",
+            "flavorProfile",
+            "foodPairing",
         )
 
 

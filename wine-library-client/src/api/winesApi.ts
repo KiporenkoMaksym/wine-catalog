@@ -8,7 +8,7 @@ import type {
 } from '../types/wine';
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -22,7 +22,7 @@ export const winesApi = {
         }
       });
 
-      const response = await fetch(`${API_URL}/wines?${searchParams.toString()}`);
+      const response = await fetch(`${API_URL}/wines/?${searchParams.toString()}`);
       if (!response.ok) {
         throw new Error('Failed to fetch wines');
       }
@@ -75,7 +75,7 @@ export const winesApi = {
 
   async getWineById(id: string): Promise<Wine> {
     if (!USE_MOCKS) {
-      const response = await fetch(`${API_URL}/wines/${id}`);
+      const response = await fetch(`${API_URL}/wines/${id}/`);
       if (!response.ok) throw new Error('Wine not found');
       return response.json();
     }
@@ -87,21 +87,50 @@ export const winesApi = {
   },
 
   async createOrder(payload: OrderPayload): Promise<OrderResponse> {
-    if (!USE_MOCKS) {
-      const response = await fetch(`${API_URL}/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error('Failed to create order');
-      return response.json();
+  if (!USE_MOCKS) {
+    const [city, ...branchParts] = payload.deliveryAddress.split(',');
+
+    const backendPayload = {
+      full_name: payload.customerName,
+      phone: payload.phone,
+      city: city.trim(),
+      nova_poshta_branch: branchParts.join(',').trim(),
+      comment: payload.comment || '',
+      packaging:
+        payload.giftWrap === 'wood' ? 'wooden' : payload.giftWrap,
+      items: payload.items.map((item) => ({
+        wine: item.wineId,
+        quantity: item.quantity,
+      })),
+    };
+
+    if (!backendPayload.city || !backendPayload.nova_poshta_branch) {
+      throw new Error('Вкажіть місто та відділення Нової пошти.');
     }
 
-    await delay(350);
-    return {
-      orderId: `ORD-${Math.floor(100000 + Math.random() * 900000)}`,
-      status: 'created',
-      createdAt: new Date().toISOString(),
-    };
-  },
+    const response = await fetch(`${API_URL}/orders/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(backendPayload),
+    });
+
+    const data: OrderResponse = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Не вдалося створити замовлення.');
+    }
+
+    return data;
+  }
+
+  await delay(350);
+
+  return {
+    order: {
+      id: `ORD-${Math.floor(100000 + Math.random() * 900000)}`,
+    },
+    checkout_url: null,
+    message: 'Mock order created',
+  };
+},
 };

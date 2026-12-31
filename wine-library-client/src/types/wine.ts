@@ -1,6 +1,6 @@
 export type WineType = 'red' | 'white' | 'rose' | 'sparkling';
 export type Sweetness = 'dry' | 'semi-dry' | 'semi-sweet' | 'sweet';
-export type OccasionTag = 'gift' | 'dinner' | 'holiday' | 'self';
+export type OccasionTag = 'gift' | 'dinner' | 'holiday' | 'for_self';
 export type MoodTag = 'festive' | 'cozy' | 'romantic' | 'energetic';
 export type PriceTier = 'below_average' | 'average' | 'premium';
 export type SortOption = 'price_asc' | 'price_desc';
@@ -54,12 +54,19 @@ export interface OrderPayload {
   phone: string;
   deliveryAddress: string;
   comment?: string;
-  items: { wineId: string; quantity: number; price: number }[];
+  giftWrap: 'none' | 'kraft' | 'wood';
+  items: {
+    wineId: string;
+    quantity: number;
+    price: number;
+  }[];
   totalAmount: number;
 }
 
 export interface OrderResponse {
-  orderId: string;
-  status: 'created';
-  createdAt: string;
+  order: {
+    id: string;
+  };
+  checkout_url: string | null;
+  message: string;
 }

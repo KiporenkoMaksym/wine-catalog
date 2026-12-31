@@ -9,6 +9,8 @@ import { CatalogPage } from './pages/CatalogPage/CatalogPage';
 import { HomePage } from './pages/HomePage/HomePage';
 import { WineDetailsPage } from './pages/WineDetailsPage/WineDetailsPage';
 import { LanguageProvider } from './context/LanguageContext';
+import { SuccessPage } from './pages/SuccessPage/SuccessPage';
+import { CancelPage } from './pages/CancelPage/CancelPage';
 
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -42,6 +44,8 @@ export const App: React.FC = () => {
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/catalog/:id" element={<WineDetailsPage />} />
             <Route path="/cart" element={<CartPage />} />
+            <Route path="/success" element={<SuccessPage />} />
+            <Route path="/cancel" element={<CancelPage />} />
           </Routes>
         </div>
 

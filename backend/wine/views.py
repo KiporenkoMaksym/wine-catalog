@@ -12,6 +12,19 @@ from wine.serializers import (
     WineDetailSerializer
 )
 
+class WinePagination(PageNumberPagination):
+    page_size = 12
+    page_size_query_param = "limit"
+    max_page_size = 100
+
+    def get_paginated_response(self, data):
+        return Response({
+            "items": data,
+            "total": self.page.paginator.count,
+            "page": self.page.number,
+            "totalPages": self.page.paginator.num_pages,
+        })
+
 
 class WineViewSet(viewsets.ModelViewSet):
     queryset = Wine.objects.prefetch_related(
@@ -24,56 +37,65 @@ class WineViewSet(viewsets.ModelViewSet):
         "food_pairing")
     serializer_class = WineSerializer
     permission_classes = [IsAdminOrReadOnly]
+    pagination_class = WinePagination
 
     @staticmethod
     def _params_to_ints(qs):
         return [int(str_id) for str_id in qs.split(",")]
 
     def get_queryset(self):
+        params = self.request.query_params
 
-        occasion_tags = self.request.query_params.get("occasion_tags")
-        mood_tags = self.request.query_params.get("mood_tags")
-        price_tier = self.request.query_params.get("price_tier")
-        type = self.request.query_params.get("type")
-        sweetness = self.request.query_params.get("sweetness")
-        sort = self.request.query_params.get("sort")
-        search = self.request.query_params.get("search")
+        occasion_tags = (
+                params.get("occasion_tags")
+                or params.get("occasion")
+        )
+
+        mood_tags = (
+                params.get("mood_tags")
+                or params.get("mood")
+        )
+
+        price_tier = (
+                params.get("price_tier")
+                or params.get("priceTier")
+        )
+
+        wine_type = params.get("type")
+        sweetness = params.get("sweetness")
+        sort = params.get("sort")
+        search = params.get("search")
 
         queryset = self.queryset
 
         if occasion_tags:
-            occasion_list = occasion_tags.split(",")
-
             queryset = queryset.filter(
-                occasion_tags__slug__in=occasion_list
+                occasion_tags__slug__in=occasion_tags.split(",")
             ).distinct()
 
         if mood_tags:
-            mood_list = mood_tags.split(",")
-
             queryset = queryset.filter(
-                mood_tags__slug__in=mood_list
-            ).distinct()
-
-        if sweetness:
-            sweetness_list = sweetness.split(",")
-
-            queryset = queryset.filter(
-                sweetness__slug__in=sweetness_list
+                mood_tags__slug__in=mood_tags.split(",")
             ).distinct()
 
         if price_tier:
             price_list = price_tier.split(",")
 
+            if "below_average" in price_list:
+                queryset = queryset.filter(price__lte=600)
+            else:
+                queryset = queryset.filter(
+                    price_tier__slug__in=price_list
+                ).distinct()
+
+        if wine_type:
             queryset = queryset.filter(
-                price_tier__slug__in=price_list
+                type__slug__in=wine_type.split(",")
             ).distinct()
 
-        if type:
-            type_list = type.split(",")
-
+        if sweetness:
             queryset = queryset.filter(
-                type__slug__in=type_list
+                sweetness__slug__in=sweetness.split(",")
             ).distinct()
 
         if search:

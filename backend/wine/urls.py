@@ -5,7 +5,7 @@ from wine.views import WineViewSet
 
 router = routers.DefaultRouter()
 
-router.register("wines", WineViewSet)
+router.register("", WineViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),
